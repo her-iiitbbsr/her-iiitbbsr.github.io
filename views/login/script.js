@@ -348,10 +348,11 @@ export default class LoginView {
             auto_select: false,
             callback: response => this._handleGoogleCredential(response.credential)
           });
+          const gisWidth = Math.max(220, Math.min(350, Math.floor(gisWrap.clientWidth || (window.innerWidth - 56))));
           window.google.accounts.id.renderButton(gisWrap, {
             theme: 'outline',
             size: 'large',
-            width: 350,
+            width: gisWidth,
             text: 'signin_with'
           });
         } else if (gisConfigHint) {

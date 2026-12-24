@@ -70,10 +70,9 @@ const PERKS = [
 ];
 
 const PEOPLE = [
-  { name: 'Dr. Faculty Name', role: 'Faculty mentor', initials: 'DR', photo: 'images/leads/Lead1.png', grad: 'var(--g-h)', desc: 'Computer vision, image processing and intelligent sensing.', mail: '#' },
-  { name: 'Dr. Faculty Name', role: 'Faculty mentor', initials: 'SM', photo: 'images/leads/Lead2.png', grad: 'var(--g-r)', desc: 'Spintronics, nanoelectronics, quantum materials and hardware security.', mail: '#' },
-  { name: 'Student Name', role: 'Lead &middot; Research & entrepreneurship', initials: 'HS', photo: 'images/leads/Lead3.png', grad: 'var(--g-e)', desc: 'Add a short line about this person and what they help students with.', mail: '#' },
-  { name: 'Student Name', role: 'Lead &middot; Higher studies', initials: 'RE', photo: 'images/leads/Lead4.png', grad: 'linear-gradient(135deg,#3b2414,#a8842c 55%,#fdeeb4)', desc: 'Add a short line about this person and what they help students with.', mail: '#' }
+  { name: 'Deepak Ku Rout', role: 'Faculty mentor', initials: 'DR', photo: 'images/peopleatfront/DKRout.jpeg', grad: 'var(--g-h)', pos: '48% 22%', scale: 1.08, desc: 'Computer vision, image processing and intelligent sensing.', mail: 'mailto:deepakkumar@iiit-bh.ac.in' },
+  { name: 'Sambit Mohapatra', role: 'Faculty mentor', initials: 'SM', photo: 'images/peopleatfront/SMohapatra.jpeg', grad: 'var(--g-r)', pos: '46% 24%', scale: 1.22, desc: 'Spintronics, nanoelectronics, quantum materials and hardware security.', mail: 'mailto:sambit@iiit-bh.ac.in' },
+  { name: 'Arman Rath', role: 'Student lead', initials: 'AR', photo: 'images/peopleatfront/ARath.jpeg', grad: 'var(--g-e)', pos: '50% 18%', scale: 1.08, desc: 'Quantum computing, information security and robotics.', mail: 'mailto:b525012@iiit-bh.ac.in' }
 ];
 
 const PARTNERS = [
@@ -235,22 +234,50 @@ export default class HomeView {
 
     if (annBar && annToggle && annDrawer && window.bootstrap?.Collapse) {
       this._bsCollapse = window.bootstrap.Collapse.getOrCreateInstance(annDrawer, { toggle: false });
-      let hoverTimer = null;
+      const annBarInner = annBar.querySelector('.announcement-bar-inner');
 
-      annToggle.addEventListener('mouseenter', () => {
-        clearTimeout(hoverTimer);
-        this._bsCollapse?.show();
-      }, { signal });
-      annToggle.addEventListener('mouseleave', () => {
-        hoverTimer = this._setTimeout(() => this._bsCollapse?.hide(), 220);
-      }, { signal });
-      annDrawer.addEventListener('mouseenter', () => clearTimeout(hoverTimer), { signal });
-      annDrawer.addEventListener('mouseleave', () => {
-        hoverTimer = this._setTimeout(() => this._bsCollapse?.hide(), 220);
-      }, { signal });
+      // Open/close announcements on click anywhere in the marquee bar (no hover effect)
+      if (annBarInner) {
+        annBarInner.addEventListener('click', e => {
+          if (e.target.closest('.announcement-ticker') || e.target.closest('#announcementToggle')) return;
+          this._bsCollapse?.toggle();
+        }, { signal });
+      }
+
+      const handleDrawerScrollLock = e => {
+        if (!annDrawer.classList.contains('show')) return;
+        if (annDrawer.contains(e.target)) {
+          if (!annList || !annList.contains(e.target)) {
+            e.preventDefault();
+            return;
+          }
+          const canScroll = annList.scrollHeight > annList.clientHeight;
+          if (!canScroll) {
+            e.preventDefault();
+            return;
+          }
+          if (e.type === 'wheel') {
+            const atTop = annList.scrollTop <= 0 && e.deltaY < 0;
+            const atBottom = annList.scrollTop + annList.clientHeight >= annList.scrollHeight - 1 && e.deltaY > 0;
+            if (atTop || atBottom) {
+              e.preventDefault();
+            }
+          }
+          return;
+        }
+        // Keep body scrollbar visible, just block background scrolling
+        e.preventDefault();
+      };
+
+      window.addEventListener('wheel', handleDrawerScrollLock, { passive: false, signal });
+      window.addEventListener('touchmove', handleDrawerScrollLock, { passive: false, signal });
+
       annDrawer.addEventListener('wheel', e => {
         e.stopPropagation();
-        if (!annList) return;
+        if (!annList) {
+          e.preventDefault();
+          return;
+        }
         const canScroll = annList.scrollHeight > annList.clientHeight;
         if (!canScroll) {
           e.preventDefault();
@@ -262,16 +289,17 @@ export default class HomeView {
           e.preventDefault();
         }
       }, { passive: false, signal });
-      annDrawer.addEventListener('shown.bs.collapse', () => {
-        document.documentElement.style.overflow = 'hidden';
-        document.body.style.overflow = 'hidden';
-      }, { signal });
-      annDrawer.addEventListener('hidden.bs.collapse', () => {
-        document.documentElement.style.overflow = '';
-        document.body.style.overflow = '';
-      }, { signal });
+
       document.addEventListener('click', e => {
-        if (!annBar.contains(e.target)) this._bsCollapse?.hide();
+        if (!annDrawer.classList.contains('show') && !annDrawer.classList.contains('collapsing')) return;
+        if (!annBar.contains(e.target)) {
+          this._bsCollapse?.hide();
+        }
+      }, { capture: true, signal });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && annDrawer.classList.contains('show')) {
+          this._bsCollapse?.hide();
+        }
       }, { signal });
     }
 
@@ -750,7 +778,7 @@ export default class HomeView {
           <div class="person">
             <div class="person-card tilt" style="--pg:${p.grad}">
               <div class="person-photo-wrap" style="--pg:${p.grad}">
-                <img class="avatar-img" src="${this._asset(p.photo)}" alt="${p.name}" data-initials="${p.initials}">
+                <img class="avatar-img" src="${this._asset(p.photo)}" alt="${p.name}" data-initials="${p.initials}" style="--img-pos:${p.pos || 'center top'};--img-scale:${p.scale || 1}">
               </div>
               <div class="person-meta-head">
                 <h3>${p.name}</h3>

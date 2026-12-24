@@ -6,34 +6,8 @@
 (function (global) {
   'use strict';
 
-  // Switch between local mock JSON ('json') and live FastAPI backend ('api')
-  const DEFAULT_SOURCE = 'json';
+  const DEFAULT_SOURCE = 'api';
   const API_ENDPOINT = '/api/blogs';
-
-  // Embedded fallback used only when fetch is unavailable (e.g. file://)
-  const FALLBACK_SAMPLE_BLOGS = [
-    { id: 'blog-qiskit-bb84-01', title: 'Simulating BB84 Quantum Key Distribution on IBM Qiskit', image: 'assets/images/domains/quantum_ban.png', tags: ['Quantum Cryptography', 'IBM Qiskit', 'PQC'], vertical: 'quantum', verticals: ['quantum'], author: { id: 'usr_8f72a9', name: 'Mouktik Panda', student_id: 'B126116' }, created_at: '2026-11-26T10:30:00Z' },
-    { id: 'blog-pqc-lattice-02', title: 'Lattice-Based Cryptography & NIST PQC Migration', image: 'assets/images/blog/blogSamp.png', tags: ['Quantum Cryptography', 'PQC'], vertical: 'quantum', verticals: ['quantum'], author: { id: 'usr_4c19d2', name: 'Arman Rath', student_id: 'B125042' }, created_at: '2026-11-22T14:15:00Z' },
-    { id: 'blog-qrng-hadamard-03', title: 'Quantum Random Number Generation Using Hadamard Gates', image: 'assets/images/domains/quantum_ban.png', tags: ['Quantum Cryptography', 'IBM Qiskit', 'PQC'], vertical: 'quantum', verticals: ['quantum'], author: { id: 'usr_8f72a9', name: 'Mouktik Panda', student_id: 'B126116' }, created_at: '2026-11-14T09:00:00Z' },
-    { id: 'blog-vision-fusion-04', title: 'Multimodal Infrared & Visible Image Fusion for Night Surveillance', image: 'assets/images/domains/ai_vision_ban.png', tags: ['Image Fusion', 'Deep Learning', 'Computer Vision'], vertical: 'ai_vision', verticals: ['ai_vision'], author: { id: 'usr_8f72a9', name: 'Mouktik Panda', student_id: 'B126116' }, created_at: '2026-11-25T16:40:00Z' },
-    { id: 'blog-vision-underwater-05', title: 'Correcting Color Cast & Turbidity in Underwater Vision Pipelines', image: 'assets/images/blog/blogSamp.png', tags: ['Computer Vision', 'Deep Learning'], vertical: 'ai_vision', verticals: ['ai_vision'], author: { id: 'usr_9a31e4', name: 'Ananya Mohanty', student_id: 'B125088' }, created_at: '2026-11-18T11:20:00Z' },
-    { id: 'blog-vision-edge-06', title: 'Real-Time Assistive Scene Narration on Embedded Edge Devices', image: 'assets/images/domains/ai_vision_ban.png', tags: ['Computer Vision', 'Deep Learning'], vertical: 'ai_vision', verticals: ['ai_vision'], author: { id: 'usr_7b50f1', name: 'Rohan Patnaik', student_id: 'B126019' }, created_at: '2026-11-10T08:45:00Z' },
-    { id: 'blog-hwsec-puf-07', title: 'Designing Noise-Resilient Arbiter PUFs on Xilinx FPGAs', image: 'assets/images/domains/hardware_security_ban.png', tags: ['PUFs', 'TRNG'], vertical: 'hardware_security', verticals: ['hardware_security'], author: { id: 'usr_2d88c3', name: 'Siddharth Nayak', student_id: 'B225034' }, created_at: '2026-11-24T13:10:00Z' },
-    { id: 'blog-hwsec-cpa-08', title: 'Correlation Power Analysis on Unprotected AES Hardware Cores', image: 'assets/images/blog/blogSamp.png', tags: ['Side-channel', 'Data Privacy'], vertical: 'hardware_security', verticals: ['hardware_security'], author: { id: 'usr_5e41b7', name: 'Priya Sahoo', student_id: 'B226051' }, created_at: '2026-11-19T15:05:00Z' },
-    { id: 'blog-hwsec-trojan-09', title: 'Detecting Triggered Hardware Trojans via Path-Delay Fingerprinting', image: 'assets/images/domains/hardware_security_ban.png', tags: ['PUFs', 'Side-channel', 'Hardware Trojans'], vertical: 'hardware_security', verticals: ['hardware_security'], author: { id: 'usr_2d88c3', name: 'Siddharth Nayak', student_id: 'B225034' }, created_at: '2026-11-11T17:30:00Z' },
-    { id: 'blog-vlsi-openlane-10', title: 'From Verilog to Tapeout-Ready GDSII Using OpenLane & Sky130', image: 'assets/images/domains/nanoelectronics_vlsi_ban.png', tags: ['Chip Design', 'VLSI', 'ASIC Flow'], vertical: 'nanoelectronics_vlsi', verticals: ['nanoelectronics_vlsi'], author: { id: 'usr_6f12a8', name: 'Debashish Mishra', student_id: 'B225017' }, created_at: '2026-11-23T12:00:00Z' },
-    { id: 'blog-vlsi-systolic-11', title: 'Quantized Matrix Multiplication on Custom RISC-V AI Accelerators', image: 'assets/images/blog/blogSamp.png', tags: ['AI Hardware', 'Chip Design', 'VLSI'], vertical: 'nanoelectronics_vlsi', verticals: ['nanoelectronics_vlsi'], author: { id: 'usr_6f12a8', name: 'Debashish Mishra', student_id: 'B225017' }, created_at: '2026-11-16T09:50:00Z' },
-    { id: 'blog-vlsi-mos2-12', title: 'MoS2 & 2D-Channel Nanosheets Beyond Sub-3nm Silicon Scaling', image: 'assets/images/domains/nanoelectronics_vlsi_ban.png', tags: ['AI Hardware', 'VLSI', '2D Materials'], vertical: 'nanoelectronics_vlsi', verticals: ['nanoelectronics_vlsi'], author: { id: 'usr_3a74d9', name: 'Sneha Tripathy', student_id: 'B226073' }, created_at: '2026-11-08T18:10:00Z' },
-    { id: 'blog-rs-sar-flood-13', title: 'Rapid Cyclone Flood Mapping with Sentinel-1 SAR Time Series', image: 'assets/images/domains/remote_sensing_ban.png', tags: ['Satellite Data', 'Disaster'], vertical: 'remote_sensing', verticals: ['remote_sensing'], author: { id: 'usr_1c93e5', name: 'Subham Behera', student_id: 'B125064' }, created_at: '2026-11-21T10:15:00Z' },
-    { id: 'blog-rs-shoreline-14', title: 'Tracking Odisha Shoreline Erosion Using Multispectral Indices', image: 'assets/images/blog/blogSamp.png', tags: ['Satellite Data', 'Earth Observation'], vertical: 'remote_sensing', verticals: ['remote_sensing'], author: { id: 'usr_1c93e5', name: 'Subham Behera', student_id: 'B125064' }, created_at: '2026-11-15T14:25:00Z' },
-    { id: 'blog-rs-uhi-15', title: 'Land Surface Temperature & Urban Heat Islands from Landsat-9', image: 'assets/images/domains/remote_sensing_ban.png', tags: ['Disaster', 'Satellite Data'], vertical: 'remote_sensing', verticals: ['remote_sensing'], author: { id: 'usr_8d26f0', name: 'Ritika Dash', student_id: 'B426028' }, created_at: '2026-11-05T07:40:00Z' },
-    { id: 'blog-robotics-px4-16', title: 'Offboard Autonomous Waypoint Control with PX4 & ROS 2', image: 'assets/images/domains/robotics_ban.png', tags: ['Aerial', 'ROS2', 'Autonomous Systems'], vertical: 'robotics', verticals: ['robotics'], author: { id: 'usr_4e62c1', name: 'Ayushman Senapati', student_id: 'B325011' }, created_at: '2026-11-20T11:55:00Z' },
-    { id: 'blog-robotics-vio-17', title: 'Visual-Inertial Odometry for GPS-Denied Indoor Rover Navigation', image: 'assets/images/blog/blogSamp.png', tags: ['SLAM', 'ROS2'], vertical: 'robotics', verticals: ['robotics'], author: { id: 'usr_4e62c1', name: 'Ayushman Senapati', student_id: 'B325011' }, created_at: '2026-11-13T16:05:00Z' },
-    { id: 'blog-robotics-lidar-18', title: 'Real-Time 3D Terrain Reconstruction Using UAV LiDAR Payloads', image: 'assets/images/domains/robotics_ban.png', tags: ['Aerial', 'SLAM', 'ROS2'], vertical: 'robotics', verticals: ['robotics'], author: { id: 'usr_9f04a2', name: 'Tanvi Panda', student_id: 'B326045' }, created_at: '2026-11-04T12:35:00Z' },
-    { id: 'blog-spin-mram-19', title: 'Micromagnetic Simulation of Spin-Orbit Torque MRAM Cells', image: 'assets/images/domains/spintronics_ban.png', tags: ['MRAM', 'Spin Logic'], vertical: 'spintronics', verticals: ['spintronics'], author: { id: 'usr_7c58b3', name: 'Pratiksha Swain', student_id: 'B225092' }, created_at: '2026-11-19T09:15:00Z' },
-    { id: 'blog-spin-topo-20', title: 'Surface States in Topological Insulators for Spin-Charge Conversion', image: 'assets/images/blog/blogSamp.png', tags: ['Quantum Materials', 'Quantum Devices'], vertical: 'spintronics', verticals: ['spintronics'], author: { id: 'usr_7c58b3', name: 'Pratiksha Swain', student_id: 'B225092' }, created_at: '2026-11-12T15:45:00Z' },
-    { id: 'blog-spin-cryo-21', title: 'Cryogenic Superconducting Spin Valves for Ultra-Low-Power Memory', image: 'assets/images/domains/spintronics_ban.png', tags: ['MRAM', 'Quantum Materials', 'Superconductors'], vertical: 'spintronics', verticals: ['spintronics'], author: { id: 'usr_5b17d6', name: 'Aditya Kar', student_id: 'B226014' }, created_at: '2026-11-02T10:00:00Z' }
-  ];
 
   function detectBasePath() {
     if (global.herApp && global.herApp.basePath) {
@@ -64,8 +38,7 @@
       }
 
       const ds = this.container.dataset || {};
-      const defaultSrc = (global.HERApi && global.HERApi.isConfigured()) ? 'api' : BlogFeed.DEFAULT_SOURCE;
-      this.source = String(options.dataSource || options.source || ds.source || ds.dataSource || defaultSrc)
+      this.source = String(options.dataSource || options.source || ds.source || ds.dataSource || BlogFeed.DEFAULT_SOURCE)
         .trim()
         .toLowerCase();
       this.endpoint = options.endpoint || ds.endpoint ||
@@ -337,110 +310,6 @@
       this.container.appendChild(wrap);
     }
 
-    async _fetchSampleBlogs(signal) {
-      if (Array.isArray(BlogFeed._sampleCache)) {
-        return BlogFeed._sampleCache;
-      }
-
-      if (!BlogFeed._samplePromise) {
-        const sampleUrl = `${this.basePath}data/blogs_sample.json`;
-        BlogFeed._samplePromise = fetch(sampleUrl)
-          .then(resp => {
-            if (!resp.ok) {
-              throw new Error(`HTTP ${resp.status}`);
-            }
-            return resp.json();
-          })
-          .then(data => {
-            const list = Array.isArray(data)
-              ? data
-              : (Array.isArray(data.blogs) ? data.blogs : (Array.isArray(data.items) ? data.items : []));
-            BlogFeed._sampleCache = list;
-            return list;
-          })
-          .catch(err => {
-            console.warn(`BlogFeed: could not fetch ${sampleUrl} (e.g. file:// CORS); using embedded sample fallback.`, err);
-            BlogFeed._sampleCache = FALLBACK_SAMPLE_BLOGS;
-            return BlogFeed._sampleCache;
-          })
-          .finally(() => {
-            BlogFeed._samplePromise = null;
-          });
-      }
-
-      const items = await BlogFeed._samplePromise;
-      if (signal && signal.aborted) {
-        const abortErr = new Error('The operation was aborted.');
-        abortErr.name = 'AbortError';
-        throw abortErr;
-      }
-      return items;
-    }
-
-    _filterSampleBlogs(allItems, params) {
-      const targetVerticals = (params.v || []).map(v => String(v).trim().toLowerCase()).filter(Boolean);
-      const targetTags = (params.t || []).map(t => String(t).trim().toLowerCase()).filter(Boolean);
-      const matchMode = String(params.match || 'any').trim().toLowerCase();
-      const targetAuthor = String(params.authorId || '').trim().toLowerCase();
-
-      const filtered = (allItems || []).filter(item => {
-        if (targetVerticals.length > 0) {
-          const itemVerticals = [];
-          if (Array.isArray(item.verticals)) {
-            item.verticals.forEach(v => itemVerticals.push(String(v).trim().toLowerCase()));
-          }
-          if (item.vertical) {
-            itemVerticals.push(String(item.vertical).trim().toLowerCase());
-          }
-          if (!targetVerticals.some(v => itemVerticals.includes(v))) {
-            return false;
-          }
-        }
-
-        if (targetTags.length > 0) {
-          const itemTags = (Array.isArray(item.tags) ? item.tags : [])
-            .map(t => String(t).trim().toLowerCase())
-            .filter(Boolean);
-          const tagMatch = matchMode === 'all'
-            ? targetTags.every(t => itemTags.includes(t))
-            : targetTags.some(t => itemTags.includes(t));
-          if (!tagMatch) {
-            return false;
-          }
-        }
-
-        if (targetAuthor) {
-          const candidates = [
-            item.author && item.author.student_id,
-            item.author && item.author.id,
-            item.author_id,
-            item.student_id
-          ]
-            .filter(Boolean)
-            .map(val => String(val).trim().toLowerCase());
-          if (!candidates.includes(targetAuthor)) {
-            return false;
-          }
-        }
-
-        return true;
-      });
-
-      filtered.sort((a, b) => {
-        const tA = new Date(a && a.created_at ? a.created_at : 0).getTime() || 0;
-        const tB = new Date(b && b.created_at ? b.created_at : 0).getTime() || 0;
-        return tB - tA;
-      });
-
-      const page = Math.max(1, Number(params.page) || 1);
-      const limit = Math.max(1, Number(params.limit) || 5);
-      const start = (page - 1) * limit;
-      const items = filtered.slice(start, start + limit);
-      const hasMore = start + items.length < filtered.length;
-
-      return { items, hasMore };
-    }
-
     async load(overrides = {}, opts = {}) {
       const append = Boolean(opts.append);
       if (overrides.t !== undefined) this.state.t = Array.isArray(overrides.t) ? overrides.t : [overrides.t].filter(Boolean);
@@ -465,14 +334,8 @@
         let items = [];
         let hasMore = false;
 
-        if (this.source === 'json') {
-          const allItems = await this._fetchSampleBlogs(this._abortController.signal);
-          const result = this._filterSampleBlogs(allItems, this.state);
-          items = result.items;
-          hasMore = result.hasMore;
-        } else {
-          try {
-            const vertIds = await this._resolveBackendVerticalIds(this.state.v, this._abortController.signal);
+        try {
+          const vertIds = await this._resolveBackendVerticalIds(this.state.v, this._abortController.signal);
             const url = this._buildQueryUrl(this.state, vertIds);
             const resp = await fetch(url, { signal: this._abortController.signal });
             if (!resp.ok) {
@@ -489,11 +352,10 @@
             if (!append && this.state.page === 1 && items.length === 0) {
               console.warn('[HER Club] Backend /api/blogs returned 0 articles.');
             }
-          } catch (apiErr) {
-            if (apiErr && apiErr.name === 'AbortError') throw apiErr;
-            console.warn('[HER Club] Could not fetch /api/blogs from backend.', apiErr?.message || apiErr);
-            throw apiErr;
-          }
+        } catch (apiErr) {
+          if (apiErr && apiErr.name === 'AbortError') throw apiErr;
+          console.warn('[HER Club] Could not fetch /api/blogs from backend.', apiErr?.message || apiErr);
+          throw apiErr;
         }
 
         if (!append) {
@@ -533,8 +395,6 @@
 
   BlogFeed.DEFAULT_SOURCE = DEFAULT_SOURCE;
   BlogFeed.API_ENDPOINT = API_ENDPOINT;
-  BlogFeed._sampleCache = null;
-  BlogFeed._samplePromise = null;
 
   if (typeof document !== 'undefined') {
     const initBlogFeeds = () => {
