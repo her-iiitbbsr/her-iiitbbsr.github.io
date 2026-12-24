@@ -1613,6 +1613,33 @@ a{color:inherit}
 }
 .person .btn-block{font-size:0.84rem;padding:0.68rem}
 
+/* ===== PEOPLE AT THE FRONT ===== */
+#people.section {
+  padding-top: 2rem !important;
+  padding-bottom: 2.25rem !important;
+}
+#people .sec-title {
+  margin-bottom: 0.45rem;
+  font-size: clamp(1.5rem, 3.2vw, 2.35rem);
+}
+#people .sec-lead {
+  margin-bottom: 1.2rem !important;
+  font-size: 0.94rem;
+}
+#people .person-card {
+  padding: 0.95rem 1rem 1rem;
+}
+#people .person-photo-wrap {
+  width: 128px;
+  height: 128px;
+  margin-bottom: 0.65rem;
+}
+#people .person p {
+  font-size: 0.84rem;
+  margin-bottom: 0.7rem;
+  padding-top: 0.5rem;
+}
+
 /* ===== JOIN CTA BAND (CONNECTED TO MASTER GRID) ===== */
 .join-band {
   border-top: 1px solid var(--grid-line);

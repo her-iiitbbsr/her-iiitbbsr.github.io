@@ -83,7 +83,7 @@ const PARTNERS = [
   ['IIT Delhi', 'Indian Institute of Technology', 'Delhi', 'images/logos/iit_delhi.png'],
   ['IIT Jammu', 'Indian Institute of Technology', 'Jammu', 'images/logos/iit_jammu.png'],
   ['IIT Kharagpur', 'Indian Institute of Technology', 'Kharagpur', 'images/logos/iit_kharagpur.png'],
-  ['IIT Madras', 'Indian Institute of Technology', 'Chennai', 'images/logos/iit_madras.png'],
+  ['IIT Madras', 'Indian Institute of Technology', 'Madras', 'images/logos/iit_madras.png'],
   ['IPR', 'Institute for Plasma Research', 'Gandhinagar', 'images/logos/ipr_gandhinagar.png'],
   ['MPG', 'Max-Planck-Gesellschaft', 'Hamburg', 'images/logos/mpi_hamburg.png']
 ];
@@ -811,7 +811,7 @@ export default class HomeView {
           <div class="partner-logo-box">
             <img src="${this._asset(logo)}" alt="${n} logo" loading="lazy" data-seal="${s}">
           </div>
-          <span class="partner-name">${n}</span>
+          <span class="partner-name">${n}${sub ? `, ${sub}` : ''}</span>
         </div>`).join('');
       marquee.innerHTML = pHTML + pHTML;
 
