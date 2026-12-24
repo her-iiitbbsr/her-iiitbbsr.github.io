@@ -1,0 +1,966 @@
+<<<<<<< HEAD
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>404 · Page Not Found — HER Club · IIIT Bhubaneswar</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1b1b'/%3E%3Ctext x='32' y='44' font-size='34' font-family='monospace' font-weight='700' text-anchor='middle' fill='%23f857d0'%3EH%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@600;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1b1b1b;
+      --paper: #ffffff;
+      --tint: rgba(245, 245, 243, 0.78);
+      --muted: #6f6f6f;
+      --line: #1b1b1b;
+      --grid-line: rgba(27, 27, 27, 0.06);
+      --g-r: linear-gradient(135deg, #1a1450 0%, #6b3fc0 35%, #f857d0 70%, #ffc2c8 100%);
+      --g-bar: linear-gradient(90deg, #00ff11, #fff700, #ff6600, #ff0000);
+      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      text-shadow: none !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: var(--mono);
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 36px 36px;
+      background-position: center top;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid #f857d0;
+      outline-offset: 2px;
+    }
+
+    /* Top 6px Signature Spectrum Bar */
+    .top-spectrum-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: var(--g-bar);
+      border-bottom: 1.5px solid var(--line);
+      z-index: 100;
+    }
+
+    /* Full-Page Split Container */
+    .fullpage-404 {
+      flex: 1;
+      min-height: 100vh;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 3.5rem clamp(1.25rem, 4vw, 3.5rem) 3rem;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      align-items: center;
+      gap: clamp(2.25rem, 5vw, 4.5rem);
+      position: relative;
+    }
+
+    /* Subtle Interactive Cursor Glow */
+    .hero-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.52;
+      background: radial-gradient(
+        520px circle at var(--mx, 65%) var(--my, 45%),
+        rgba(248, 87, 208, 0.16),
+        rgba(74, 163, 184, 0.11) 45%,
+        transparent 70%
+      );
+      z-index: 0;
+    }
+
+    /* LEFT SIDE: 404 + Primary Actions */
+    .left-col {
+      position: relative;
+      z-index: 2;
+      text-align: left;
+    }
+
+    .error-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.24rem 0.7rem;
+      border: 1.5px solid var(--line);
+      background: var(--tint);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+
+    .error-dot {
+      width: 7px;
+      height: 7px;
+      background: #ff1e1e;
+      display: inline-block;
+    }
+
+    .code-404 {
+      font-family: var(--sans);
+      font-size: clamp(5.25rem, 12vw, 9.25rem);
+      font-weight: 800;
+      line-height: 0.86;
+      letter-spacing: -0.05em;
+      margin: 0;
+    }
+
+    .code-404 .zero-grad {
+      background: var(--g-r);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .error-title {
+      font-family: var(--mono);
+      font-size: clamp(1rem, 2vw, 1.38rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin: 1rem 0 0.5rem;
+    }
+
+    .error-desc {
+      max-width: 480px;
+      font-size: 0.85rem;
+      line-height: 1.65;
+      color: var(--muted);
+      margin: 0 0 1.15rem;
+    }
+
+    .broken-uri {
+      display: inline-block;
+      padding: 0.4rem 0.82rem;
+      border: 1.5px solid var(--line);
+      background: var(--paper);
+      font-size: 0.76rem;
+      margin-bottom: 1.6rem;
+      word-break: break-all;
+    }
+
+    .broken-uri strong {
+      color: #b3182f;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-solid,
+    .btn-line {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.72rem 1.4rem;
+      border: 2px solid var(--line);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-solid {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn-solid:hover {
+      background: var(--paper);
+      color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    .btn-line {
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .btn-line:hover {
+      background: var(--ink);
+      color: var(--paper);
+      transform: translateY(-2px);
+    }
+
+    /* RIGHT SIDE: HER Graphic + Navigate to Portal Pages Underneath */
+    .right-col {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .her {
+      --h: clamp(105px, min(25vh, 18vw), 210px);
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: calc(var(--h) * 0.045);
+      height: var(--h);
+      max-width: 100%;
+      margin-bottom: 1.75rem;
+    }
+
+    .letter {
+      margin: 0;
+      height: 100%;
+      clip-path: inset(100% 0 0 0);
+      animation: rise 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    .letter svg {
+      height: 100%;
+      width: auto;
+      display: block;
+    }
+
+    .l-h { animation-delay: 0.05s; }
+    .l-e { animation-delay: 0.2s; }
+    .l-r { animation-delay: 0.35s; }
+
+    @keyframes rise {
+      to { clip-path: inset(0 0 0 0); }
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      width: calc(var(--h) * 0.2);
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: calc(var(--h) * 0.13);
+      line-height: 1;
+      padding: calc(var(--h) * 0.02) 0;
+      opacity: 0;
+      animation: fadein 0.7s 0.65s forwards;
+    }
+
+    @keyframes fadein {
+      to { opacity: 1; }
+    }
+
+    /* Portal Links Block Under HER */
+    .portal-section {
+      width: 100%;
+    }
+
+    .routes-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+      display: block;
+      text-align: left;
+    }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.5rem;
+      width: 100%;
+    }
+
+    .portal-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.52rem 0.7rem;
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-left-width: 4px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+
+    .portal-link.ch-r { border-left-color: #d9468f; }
+    .portal-link.ch-h { border-left-color: #155d84; }
+    .portal-link.ch-e { border-left-color: #b3182f; }
+    .portal-link.ch-b { border-left-color: #1b1b1b; }
+
+    .portal-link:hover {
+      background: var(--ink);
+      color: var(--paper);
+      transform: translateY(-1px);
+    }
+
+    .portal-link span.arrow {
+      font-size: 0.72rem;
+      opacity: 0.75;
+    }
+
+    /* Responsive Stacking */
+    @media (max-width: 960px) {
+      .fullpage-404 {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        padding-top: 3rem;
+      }
+      .her {
+        --h: clamp(88px, 23vw, 165px);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .portal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 400px) {
+      .portal-grid {
+        grid-template-columns: 1fr;
+      }
+      .cta-group,
+      .btn-solid,
+      .btn-line {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero-glow" aria-hidden="true"></div>
+
+  <main class="fullpage-404" id="heroStage">
+    <!-- LEFT SIDE: 404 Error & Return Controls -->
+    <section class="left-col" aria-labelledby="err-title">
+      <div class="error-badge">
+        <span class="error-dot"></span>
+        ERROR 404 · PAGE NOT FOUND
+      </div>
+
+      <h1 class="code-404" id="err-title">4<span class="zero-grad">0</span>4</h1>
+      <h2 class="error-title">The requested page does not exist</h2>
+      <p class="error-desc">
+        This route could not be found on the HER Club portal. Return home or jump directly to any domain or channel.
+      </p>
+
+      <div class="broken-uri">
+        <strong>PATH:</strong> <span id="missing-path">/unknown</span>
+      </div>
+
+      <div class="cta-group">
+        <a href="index.html" class="btn-solid">← Return Home</a>
+        <button type="button" class="btn-line" id="btn-back">Go Back</button>
+      </div>
+    </section>
+
+    <!-- RIGHT SIDE: HER IIIT BBSR Graphic + Portal Links Directly Underneath -->
+    <aside class="right-col">
+      <div class="her" aria-hidden="true">
+        <figure class="letter l-h">
+          <svg viewBox="0 0 220 280" role="img">
+            <defs>
+              <linearGradient id="gH" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#E8C073" />
+                <stop offset="38%" stop-color="#3E9AB5" />
+                <stop offset="72%" stop-color="#134E78" />
+                <stop offset="100%" stop-color="#08152B" />
+              </linearGradient>
+            </defs>
+            <path fill="url(#gH)" d="M12 10 H72 V112 H148 V10 H208 V270 H148 V166 H72 V270 H12 Z" />
+          </svg>
+        </figure>
+
+        <div class="stack"><span>I</span><span>I</span><span>I</span><span>T</span></div>
+
+        <figure class="letter l-e">
+          <svg viewBox="0 0 210 280" role="img">
+            <defs>
+              <linearGradient id="gE" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#F6A494" />
+                <stop offset="45%" stop-color="#BA2538" />
+                <stop offset="76%" stop-color="#791322" />
+                <stop offset="100%" stop-color="#111622" />
+              </linearGradient>
+            </defs>
+            <path fill="url(#gE)" d="M14 10 H196 V64 H74 V112 H178 V164 H74 V216 H196 V270 H14 Z" />
+          </svg>
+        </figure>
+
+        <div class="stack"><span>B</span><span>B</span><span>S</span><span>R</span></div>
+
+        <figure class="letter l-r">
+          <svg viewBox="0 0 225 280" role="img">
+            <defs>
+              <linearGradient id="gR" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#F9B2CC" />
+                <stop offset="42%" stop-color="#D9468F" />
+                <stop offset="76%" stop-color="#6C2891" />
+                <stop offset="100%" stop-color="#0D1128" />
+              </linearGradient>
+            </defs>
+            <path fill="url(#gR)" fill-rule="evenodd" d="M14 10 H134 C178 10 206 38 206 84 C206 118 188 142 158 152 L212 270 H146 L100 162 H74 V270 H14 Z M74 62 V114 H124 C140 114 148 104 148 88 C148 72 140 62 124 62 Z" />
+          </svg>
+        </figure>
+      </div>
+
+      <div class="portal-section">
+        <span class="routes-label">Navigate to Portal Pages</span>
+        <nav class="portal-grid" aria-label="All portal destinations">
+          <a class="portal-link ch-r" href="./ai-vision"><span>AI &amp; Vision</span><span class="arrow">↗</span></a>
+          <a class="portal-link ch-r" href="./quantum"><span>Quantum</span><span class="arrow">↗</span></a>
+          <a class="portal-link ch-r" href="./robotics"><span>Robotics</span><span class="arrow">↗</span></a>
+          <a class="portal-link ch-r" href="./nanoelectronics-vlsi"><span>VLSI &amp; Nano</span><span class="arrow">↗</span></a>
+          <a class="portal-link ch-r" href="./hardware-security"><span>HW Security</span><span class="arrow">↗</span></a>
+          <a class="portal-link ch-r" href="./spintronics"><span>Spintronics</span><span class="arrow">↗</span></a>
+          <a class="portal-link ch-r" href="./remote-sensing"><span>Remote Sensing</span><span class="arrow">↗</span></a>
+          <a class="portal-link ch-h" href="./higher-studies"><span>Higher Studies</span><span class="arrow">↗</span></a>
+          <a class="portal-link ch-e" href="./entrepreneurship"><span>Entrepreneurship</span><span class="arrow">↗</span></a>
+          <a class="portal-link ch-r" href="./research-and-dev"><span>Research &amp; Dev</span><span class="arrow">↗</span></a>
+          <a class="portal-link ch-b" href="./blog"><span>Blogs</span><span class="arrow">↗</span></a>
+        </nav>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    (function () {
+      const pathEl = document.getElementById('missing-path');
+      pathEl.textContent = (window.location.pathname + window.location.search) || '/unknown';
+
+      document.getElementById('btn-back').addEventListener('click', () => {
+        if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = 'index.html';
+        }
+      });
+
+      document.addEventListener('pointermove', (e) => {
+        const x = (e.clientX / window.innerWidth) * 100;
+        const y = (e.clientY / window.innerHeight) * 100;
+        document.documentElement.style.setProperty('--mx', x.toFixed(1) + '%');
+        document.documentElement.style.setProperty('--my', y.toFixed(1) + '%');
+      });
+    })();
+  </script>
+</body>
+=======
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>404 · Page Not Found — HER Club · IIIT Bhubaneswar</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1b1b'/%3E%3Ctext x='32' y='44' font-size='34' font-family='monospace' font-weight='700' text-anchor='middle' fill='%23f857d0'%3EH%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@600;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1b1b1b;
+      --paper: #ffffff;
+      --tint: rgba(245, 245, 243, 0.78);
+      --muted: #6f6f6f;
+      --line: #1b1b1b;
+      --grid-line: rgba(27, 27, 27, 0.06);
+      --g-r: linear-gradient(135deg, #1a1450 0%, #6b3fc0 35%, #f857d0 70%, #ffc2c8 100%);
+      --g-bar: linear-gradient(90deg, #00ff11, #fff700, #ff6600, #ff0000);
+      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      text-shadow: none !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: var(--mono);
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 36px 36px;
+      background-position: center top;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid #f857d0;
+      outline-offset: 2px;
+    }
+
+    /* Top 6px Signature Spectrum Bar */
+    .top-spectrum-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: var(--g-bar);
+      border-bottom: 1.5px solid var(--line);
+      z-index: 100;
+    }
+
+    /* Full-Page Split Container */
+    .fullpage-404 {
+      flex: 1;
+      min-height: 100vh;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 3.5rem clamp(1.25rem, 4vw, 3.5rem) 3rem;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      align-items: center;
+      gap: clamp(2.25rem, 5vw, 4.5rem);
+      position: relative;
+    }
+
+    /* Subtle Interactive Cursor Glow */
+    .hero-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.52;
+      background: radial-gradient(
+        520px circle at var(--mx, 65%) var(--my, 45%),
+        rgba(248, 87, 208, 0.16),
+        rgba(74, 163, 184, 0.11) 45%,
+        transparent 70%
+      );
+      z-index: 0;
+    }
+
+    /* LEFT SIDE: 404 + Primary Actions */
+    .left-col {
+      position: relative;
+      z-index: 2;
+      text-align: left;
+    }
+
+    .error-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.24rem 0.7rem;
+      border: 1.5px solid var(--line);
+      background: var(--tint);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+
+    .error-dot {
+      width: 7px;
+      height: 7px;
+      background: #ff1e1e;
+      display: inline-block;
+    }
+
+    .code-404 {
+      font-family: var(--sans);
+      font-size: clamp(5.25rem, 12vw, 9.25rem);
+      font-weight: 800;
+      line-height: 0.86;
+      letter-spacing: -0.05em;
+      margin: 0;
+    }
+
+    .code-404 .zero-grad {
+      background: var(--g-r);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .error-title {
+      font-family: var(--mono);
+      font-size: clamp(1rem, 2vw, 1.38rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin: 1rem 0 0.5rem;
+    }
+
+    .error-desc {
+      max-width: 480px;
+      font-size: 0.85rem;
+      line-height: 1.65;
+      color: var(--muted);
+      margin: 0 0 1.15rem;
+    }
+
+    .broken-uri {
+      display: inline-block;
+      padding: 0.4rem 0.82rem;
+      border: 1.5px solid var(--line);
+      background: var(--paper);
+      font-size: 0.76rem;
+      margin-bottom: 1.6rem;
+      word-break: break-all;
+    }
+
+    .broken-uri strong {
+      color: #b3182f;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-solid,
+    .btn-line {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.72rem 1.4rem;
+      border: 2px solid var(--line);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-solid {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn-solid:hover {
+      background: var(--paper);
+      color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    .btn-line {
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .btn-line:hover {
+      background: var(--ink);
+      color: var(--paper);
+      transform: translateY(-2px);
+    }
+
+    /* RIGHT SIDE: HER Graphic + Navigate to Portal Pages Underneath */
+    .right-col {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .her {
+      --h: clamp(105px, min(25vh, 18vw), 210px);
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: calc(var(--h) * 0.045);
+      height: var(--h);
+      max-width: 100%;
+      margin-bottom: 1.75rem;
+    }
+
+    .letter {
+      margin: 0;
+      height: 100%;
+      clip-path: inset(100% 0 0 0);
+      animation: rise 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    .letter svg {
+      height: 100%;
+      width: auto;
+      display: block;
+    }
+
+    .l-h { animation-delay: 0.05s; }
+    .l-e { animation-delay: 0.2s; }
+    .l-r { animation-delay: 0.35s; }
+
+    @keyframes rise {
+      to { clip-path: inset(0 0 0 0); }
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      width: calc(var(--h) * 0.2);
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: calc(var(--h) * 0.13);
+      line-height: 1;
+      padding: calc(var(--h) * 0.02) 0;
+      opacity: 0;
+      animation: fadein 0.7s 0.65s forwards;
+    }
+
+    @keyframes fadein {
+      to { opacity: 1; }
+    }
+
+    /* Portal Links Block Under HER */
+    .portal-section {
+      width: 100%;
+    }
+
+    .routes-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+      display: block;
+      text-align: left;
+    }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.5rem;
+      width: 100%;
+    }
+
+    .portal-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.52rem 0.7rem;
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-left-width: 4px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+
+    .portal-link.ch-r { border-left-color: #d9468f; }
+    .portal-link.ch-h { border-left-color: #155d84; }
+    .portal-link.ch-e { border-left-color: #b3182f; }
+    .portal-link.ch-b { border-left-color: #1b1b1b; }
+
+    .portal-link:hover {
+      background: var(--ink);
+      color: var(--paper);
+      transform: translateY(-1px);
+    }
+
+    .portal-link span.arrow {
+      font-size: 0.72rem;
+      opacity: 0.75;
+    }
+
+    /* Responsive Stacking */
+    @media (max-width: 960px) {
+      .fullpage-404 {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        padding-top: 3rem;
+      }
+      .her {
+        --h: clamp(88px, 23vw, 165px);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .portal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 400px) {
+      .portal-grid {
+        grid-template-columns: 1fr;
+      }
+      .cta-group,
+      .btn-solid,
+      .btn-line {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero-glow" aria-hidden="true"></div>
+
+  <main class="fullpage-404" id="heroStage">
+    <!-- LEFT SIDE: 404 Error & Return Controls -->
+    <section class="left-col" aria-labelledby="err-title">
+      <div class="error-badge">
+        <span class="error-dot"></span>
+        ERROR 404 · PAGE NOT FOUND
+      </div>
+
+      <h1 class="code-404" id="err-title">4<span class="zero-grad">0</span>4</h1>
+      <h2 class="error-title">The requested page does not exist</h2>
+      <p class="error-desc">
+        This route could not be found on the HER Club portal. Return home or jump directly to any domain or channel.
+      </p>
+
+      <div class="broken-uri">
+        <strong>PATH:</strong> <span id="missing-path">/unknown</span>
+      </div>
+
+      <div class="cta-group">
+        <a href="index.html" class="btn-solid">← Return Home</a>
+        <button type="button" class="btn-line" id="btn-back">Go Back</button>
+      </div>
+    </section>
+
+    <!-- RIGHT SIDE: HER IIIT BBSR Graphic + Portal Links Directly Underneath -->
+    <aside class="right-col">
+      <div class="her" aria-hidden="true">
+        <figure class="letter l-h">
+          <svg viewBox="0 0 220 280" role="img">
+            <defs>
+              <linearGradient id="gH" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#E8C073" />
+                <stop offset="38%" stop-color="#3E9AB5" />
+                <stop offset="72%" stop-color="#134E78" />
+                <stop offset="100%" stop-color="#08152B" />
+              </linearGradient>
+            </defs>
+            <path fill="url(#gH)" d="M12 10 H72 V112 H148 V10 H208 V270 H148 V166 H72 V270 H12 Z" />
+          </svg>
+        </figure>
+
+        <div class="stack"><span>I</span><span>I</span><span>I</span><span>T</span></div>
+
+        <figure class="letter l-e">
+          <svg viewBox="0 0 210 280" role="img">
+            <defs>
+              <linearGradient id="gE" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#F6A494" />
+                <stop offset="45%" stop-color="#BA2538" />
+                <stop offset="76%" stop-color="#791322" />
+                <stop offset="100%" stop-color="#111622" />
+              </linearGradient>
+            </defs>
+            <path fill="url(#gE)" d="M14 10 H196 V64 H74 V112 H178 V164 H74 V216 H196 V270 H14 Z" />
+          </svg>
+        </figure>
+
+        <div class="stack"><span>B</span><span>B</span><span>S</span><span>R</span></div>
+
+        <figure class="letter l-r">
+          <svg viewBox="0 0 225 280" role="img">
+            <defs>
+              <linearGradient id="gR" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#F9B2CC" />
+                <stop offset="42%" stop-color="#D9468F" />
+                <stop offset="76%" stop-color="#6C2891" />
+                <stop offset="100%" stop-color="#0D1128" />
+              </linearGradient>
+            </defs>
+            <path fill="url(#gR)" fill-rule="evenodd" d="M14 10 H134 C178 10 206 38 206 84 C206 118 188 142 158 152 L212 270 H146 L100 162 H74 V270 H14 Z M74 62 V114 H124 C140 114 148 104 148 88 C148 72 140 62 124 62 Z" />
+          </svg>
+        </figure>
+      </div>
+
+      <div class="portal-section">
+        <span class="routes-label">Navigate to Portal Pages</span>
+        <nav class="portal-grid" aria-label="All portal destinations">
+          <a class="portal-link ch-r" href="./ai-vision"><span>AI &amp; Vision</span><span class="arrow">↗</span></a>
+          <a class="portal-link ch-r" href="./quantum"><span>Quantum</span><span class="arrow">↗</span></a>
+          <a class="portal-link ch-r" href="./robotics"><span>Robotics</span><span class="arrow">↗</span></a>
+          <a class="portal-link ch-r" href="./nanoelectronics-vlsi"><span>VLSI &amp; Nano</span><span class="arrow">↗</span></a>
+          <a class="portal-link ch-r" href="./hardware-security"><span>HW Security</span><span class="arrow">↗</span></a>
+          <a class="portal-link ch-r" href="./spintronics"><span>Spintronics</span><span class="arrow">↗</span></a>
+          <a class="portal-link ch-r" href="./remote-sensing"><span>Remote Sensing</span><span class="arrow">↗</span></a>
+          <a class="portal-link ch-h" href="./higher-studies"><span>Higher Studies</span><span class="arrow">↗</span></a>
+          <a class="portal-link ch-e" href="./entrepreneurship"><span>Entrepreneurship</span><span class="arrow">↗</span></a>
+          <a class="portal-link ch-r" href="./research-and-dev"><span>Research &amp; Dev</span><span class="arrow">↗</span></a>
+          <a class="portal-link ch-b" href="./blog"><span>Blogs</span><span class="arrow">↗</span></a>
+        </nav>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    (function () {
+      const pathEl = document.getElementById('missing-path');
+      pathEl.textContent = (window.location.pathname + window.location.search) || '/unknown';
+
+      document.getElementById('btn-back').addEventListener('click', () => {
+        if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = 'index.html';
+        }
+      });
+
+      document.addEventListener('pointermove', (e) => {
+        const x = (e.clientX / window.innerWidth) * 100;
+        const y = (e.clientY / window.innerHeight) * 100;
+        document.documentElement.style.setProperty('--mx', x.toFixed(1) + '%');
+        document.documentElement.style.setProperty('--my', y.toFixed(1) + '%');
+      });
+    })();
+  </script>
+</body>
+>>>>>>> e47f24420de19bef5f1651738c3ef5a3db604a61
+</html>

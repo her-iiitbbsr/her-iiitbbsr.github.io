@@ -1,0 +1,388 @@
+<!-- View HTML Fragment: views/home/template.html -->
+<!-- ANNOUNCEMENT MARQUEE BAR (Bootstrap Collapse powered) -->
+<div class="announcement-bar" id="announcementBar" aria-label="Club Announcements">
+  <div class="container-fluid px-2 px-sm-3 px-lg-4 announcement-bar-inner">
+    <div class="announcement-label" aria-label="Announcements">
+      <span class="ann-live-dot" aria-hidden="true"></span>
+      <i class="bi bi-megaphone-fill announcement-label-icon" aria-hidden="true"></i>
+      <span class="announcement-label-text">ANNOUNCEMENTS</span>
+    </div>
+
+    <div class="announcement-ticker" data-bs-toggle="collapse" data-bs-target="#announcementDrawer" role="button" tabindex="0" aria-controls="announcementDrawer" aria-expanded="false" title="Click to view all announcements">
+      <div class="announcement-track" id="announcementTrack"></div>
+    </div>
+
+    <button type="button" class="announcement-arrow-btn" id="announcementToggle" data-bs-toggle="collapse" data-bs-target="#announcementDrawer" aria-controls="announcementDrawer" aria-expanded="false" aria-label="Show all announcements">
+      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <div class="collapse announcement-drawer" id="announcementDrawer">
+    <div class="container-xxl py-3">
+      <div class="announcement-drawer-head">
+        <span class="announcement-drawer-title"><i class="bi bi-broadcast me-2" aria-hidden="true"></i>Notice Board &amp; Upcoming Deadlines</span>
+        <span class="announcement-drawer-hint">HER Club &middot; IIIT Bhubaneswar</span>
+      </div>
+      <ul class="announcement-list" id="announcementList"></ul>
+    </div>
+  </div>
+</div>
+
+<div id="main">
+  <!-- HERO (Light Snap 1) -->
+  <section class="hero light-snap" id="top">
+    <div class="hero-glow" id="heroGlow" aria-hidden="true"></div>
+    <div class="container-xxl">
+      <h1 class="visually-hidden">HER Club, IIIT Bhubaneswar: Higher Studies, Entrepreneurship, Research and Development</h1>
+      <div class="her" id="her" aria-hidden="true">
+
+        <figure class="letter l-h her-tilt" id="heroLetterH">
+          <svg viewBox="0 0 220 280" role="img">
+            <defs>
+              <linearGradient id="gH" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#E8C073"/>
+                <stop offset="38%" stop-color="#3E9AB5"/>
+                <stop offset="72%" stop-color="#134E78"/>
+                <stop offset="100%" stop-color="#08152B"/>
+              </linearGradient>
+            </defs>
+            <path fill="url(#gH)" d="M12 10 H72 V112 H148 V10 H208 V270 H148 V166 H72 V270 H12 Z"/>
+            <text class="her-inner-text" x="42" y="140" fill="#FFFFFF"
+              font-family="JetBrains Mono, monospace"
+              font-weight="700" font-size="14"
+              letter-spacing="3.5" text-anchor="middle"
+              transform="rotate(-90 42 140)">HIGHER STUDIES</text>
+          </svg>
+        </figure>
+
+        <div class="stack hero-fade" aria-hidden="true"><span>I</span><span>I</span><span>I</span><span>T</span></div>
+
+        <figure class="letter l-e her-tilt" id="heroLetterE">
+          <svg viewBox="0 0 210 280" role="img">
+            <defs>
+              <linearGradient id="gE" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#F6A494"/>
+                <stop offset="45%" stop-color="#BA2538"/>
+                <stop offset="76%" stop-color="#791322"/>
+                <stop offset="100%" stop-color="#111622"/>
+              </linearGradient>
+            </defs>
+            <path fill="url(#gE)" d="M14 10 H196 V64 H74 V112 H178 V164 H74 V216 H196 V270 H14 Z"/>
+            <text class="her-inner-text" x="44" y="140" fill="#FFFFFF"
+              font-family="JetBrains Mono, monospace"
+              font-weight="700" font-size="13.5"
+              letter-spacing="3" text-anchor="middle"
+              transform="rotate(-90 44 140)">ENTREPRENEURSHIP</text>
+          </svg>
+        </figure>
+
+        <div class="stack hero-fade" aria-hidden="true"><span>B</span><span>B</span><span>S</span><span>R</span></div>
+
+        <figure class="letter l-r her-tilt" id="heroLetterR">
+          <svg viewBox="0 0 225 280" role="img">
+            <defs>
+              <linearGradient id="gR" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#F9B2CC"/>
+                <stop offset="42%" stop-color="#D9468F"/>
+                <stop offset="76%" stop-color="#6C2891"/>
+                <stop offset="100%" stop-color="#0D1128"/>
+              </linearGradient>
+            </defs>
+            <path fill="url(#gR)" fill-rule="evenodd" d="M14 10 H134 C178 10 206 38 206 84 C206 118 188 142 158 152 L212 270 H146 L100 162 H74 V270 H14 Z M74 62 V114 H124 C140 114 148 104 148 88 C148 72 140 62 124 62 Z"/>
+            <text class="her-inner-text" x="44" y="140" fill="#FFFFFF"
+              font-family="JetBrains Mono, monospace"
+              font-weight="700" font-size="13.5"
+              letter-spacing="3" text-anchor="middle"
+              transform="rotate(-90 44 140)">RESEARCH &amp; DEV</text>
+          </svg>
+        </figure>
+      </div>
+      <p class="hero-fade" style="font-family:var(--mono);font-size:clamp(0.72rem,1.1vw,0.88rem);font-weight:700;letter-spacing:0.22em;text-transform:uppercase;text-align:center;opacity:0.72;margin:0.85rem auto 0.2rem;">The elite club of IIIT Bhubaneswar</p>
+      <p class="tagline hero-fade" id="heroQuestion">From being placed to being <span class="grad-text">irreplaceable.</span></p>
+      <div class="hero-cta-wrap hero-fade">
+        <a href="/about" data-route="/about" class="btn-grad g-e hero-cta" id="heroAboutCta" style="background: black;">Discover HER Club <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHANNELS (Light Snap 2 + One-Screen Desktop Fit) -->
+  <section class="section light-snap" id="channels">
+    <div class="container-xxl">
+      <h2 class="sec-title reveal">The three channels</h2>
+      <div class="mt-2 mb-3"><p class="sec-lead reveal">Your four years are not a waiting room. Pick the channel that fits your question, or move between them.</p></div>
+      <div class="row g-3 g-md-4 g-xl-5 justify-content-center">
+
+        <div class="col-md-6 col-lg-4 reveal">
+          <article class="channel tilt" style="--g: var(--g-h)">
+            <div class="channel-art art-h" role="img" aria-label="Higher studies campus photo">
+              <img class="channel-photo" data-asset="images/channels/higher_study.png" alt="Higher studies university campus">
+              <div class="channel-her-slot" id="her-slot-h" aria-hidden="true">
+                <svg class="channel-her-svg" viewBox="0 0 220 280">
+                  <path class="her-shape" fill="url(#gH)" d="M12 10 H72 V112 H148 V10 H208 V270 H148 V166 H72 V270 H12 Z"/>
+                </svg>
+              </div>
+            </div>
+            <h3>Higher studies</h3>
+            <p>Structured mentorship and global admission pathways beyond undergraduate coursework: MS/PhD guidance, GRE/TOEFL prep, SOP support.</p>
+            <a href="/higher-studies" data-route="/higher-studies" class="btn-grad">Understand more <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4 reveal">
+          <article class="channel tilt" style="--g: var(--g-e)">
+            <div class="channel-art art-e" role="img" aria-label="Entrepreneurship currency photo">
+              <img class="channel-photo" data-asset="images/channels/enterpreneurship.png" alt="Entrepreneurship and venture funding">
+              <div class="channel-her-slot" id="her-slot-e" aria-hidden="true">
+                <svg class="channel-her-svg" viewBox="0 0 210 280">
+                  <path class="her-shape" fill="url(#gE)" d="M14 10 H196 V64 H74 V112 H178 V164 H74 V216 H196 V270 H14 Z"/>
+                </svg>
+              </div>
+            </div>
+            <h3>Entrepreneurship</h3>
+            <p>Ideas to impact: incubation support, mentoring, industry networking and funding linkages from prototype to product.</p>
+            <a href="/entrepreneurship" data-route="/entrepreneurship" class="btn-grad">Understand more <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4 reveal">
+          <article class="channel tilt" style="--g: var(--g-r)">
+            <div class="channel-art art-r" role="img" aria-label="Research apparatus photo">
+              <img class="channel-photo" data-asset="images/channels/research.png" alt="Research and development apparatus">
+              <div class="channel-her-slot" id="her-slot-r" aria-hidden="true">
+                <svg class="channel-her-svg" viewBox="0 0 225 280">
+                  <path class="her-shape" fill="url(#gR)" fill-rule="evenodd" d="M14 10 H134 C178 10 206 38 206 84 C206 118 188 142 158 152 L212 270 H146 L100 162 H74 V270 H14 Z M74 62 V114 H124 C140 114 148 104 148 88 C148 72 140 62 124 62 Z"/>
+                </svg>
+              </div>
+            </div>
+            <h3>Research &amp; dev</h3>
+            <p>Interdisciplinary projects, lab exposure, journal clubs and a pathway to publications and PhDs, built on real faculty problems.</p>
+            <a href="/research-and-dev" data-route="/research-and-dev" class="btn-grad">Understand more <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a>
+          </article>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section class="partners-band py-5" id="partners">
+    <div class="container-xxl">
+      <h2 class="sec-title reveal mb-4">Our partner institutions</h2>
+    </div>
+    <div class="marquee" aria-label="Partner institutions">
+      <div class="marquee-track" id="marquee"></div>
+    </div>
+  </section>
+
+  <!-- FEATURED PIs MARQUEE -->
+  <section class="pi-marquee-band py-4" id="featuredPis" aria-label="Principal Investigators">
+    <div class="container-xxl">
+      <h2 class="sec-title reveal mb-3">Principal Investigators &amp; Mentors</h2>
+    </div>
+    <div class="marquee pi-marquee">
+      <div class="marquee-track pi-marquee-track" id="piMarquee"></div>
+    </div>
+    <div class="container-xxl text-center mt-4">
+      <a href="/matchmaking" data-route="/matchmaking" class="btn-grad g-r hero-cta" style="background: black;">
+        Explore Matchmaking Portal <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section class="journey" aria-labelledby="journeyTitle">
+    <div class="container-xxl">
+      <p class="journey-kicker reveal">THE PROGRESSION</p>
+      <h2 id="journeyTitle" class="journey-title reveal">A career can begin with a question.</h2>
+      <div class="journey-track-wrap reveal">
+        <div class="journey-rail" aria-hidden="true"></div>
+        <div class="journey-grid">
+          <article class="journey-step tilt" style="--step-g: var(--g-h)">
+            <div class="step-top">
+              <span class="step-num">01</span>
+              <span class="step-icon-box"><i class="bi bi-question-circle" aria-hidden="true"></i></span>
+            </div>
+            <div class="step-body">
+              <h3>Question</h3>
+              <p>What don't we understand yet?</p>
+            </div>
+            <div class="step-foot">
+              <span class="step-tag">Curiosity &amp; Problem Framing</span>
+              <span class="step-badge-icon" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+            </div>
+          </article>
+
+          <article class="journey-step tilt" style="--step-g: var(--g-r)">
+            <div class="step-top">
+              <span class="step-num">02</span>
+              <span class="step-icon-box"><i class="bi bi-journal-code" aria-hidden="true"></i></span>
+            </div>
+            <div class="step-body">
+              <h3>Research</h3>
+              <p>Can we investigate and prove it?</p>
+            </div>
+            <div class="step-foot">
+              <span class="step-tag">Faculty Labs &amp; Literature</span>
+              <span class="step-badge-icon" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+            </div>
+          </article>
+
+          <article class="journey-step tilt" style="--step-g: var(--g-e)">
+            <div class="step-top">
+              <span class="step-num">03</span>
+              <span class="step-icon-box"><i class="bi bi-cpu" aria-hidden="true"></i></span>
+            </div>
+            <div class="step-body">
+              <h3>Prototype</h3>
+              <p>Can we engineer a working system?</p>
+            </div>
+            <div class="step-foot">
+              <span class="step-tag">Hardware, Code &amp; Validation</span>
+              <span class="step-badge-icon" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+            </div>
+          </article>
+
+          <article class="journey-step tilt" style="--step-g: var(--g-bar)">
+            <div class="step-top">
+              <span class="step-num">04</span>
+              <span class="step-icon-box"><i class="bi bi-rocket-takeoff" aria-hidden="true"></i></span>
+            </div>
+            <div class="step-body">
+              <h3>Venture or R&amp;D</h3>
+              <p>Can it scale into real-world value?</p>
+            </div>
+            <div class="step-foot">
+              <span class="step-tag">Startup, Patent or Grad School</span>
+              <span class="step-badge-icon" aria-hidden="true"><i class="bi bi-check2-circle"></i></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOMAINS (Light Snap 3 + One-Screen Desktop Fit) -->
+  <section class="section light-snap" id="domains">
+    <div class="container-xxl">
+      <!-- Desktop Honeycomb + Details -->
+      <div class="row align-items-center gy-4 gx-lg-5 d-none d-lg-flex">
+        <div class="col-lg-6 d-flex justify-content-center">
+          <div class="hexgrid" id="hexgrid" role="tablist" aria-label="Research domains"></div>
+        </div>
+        <div class="col-lg-6">
+          <h2 class="sec-title text-center reveal">Verticals at HER Club</h2>
+          <p class="hint text-center"><span class="hint-badge">Select a hexagon for more information.</span></p>
+          <div class="panel tilt" id="domainPanel" aria-live="polite">
+            <div class="panel-top">
+              <h3 id="dTitle"></h3>
+              <div class="counter" id="dCount"></div>
+            </div>
+            <p id="dDesc"></p>
+            <div class="label">Key research areas</div>
+            <div class="tags" id="dTags"></div>
+            <a href="/quantum" data-route="/quantum" class="btn-block" id="dBtn">Understand more <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a>
+            <div class="auto-bar"><i id="autoBar"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile / Tablet Filter Pills + Horizontal Scrollable Cards -->
+      <div class="d-lg-none mobile-domains-wrap">
+        <h2 class="sec-title text-center">Verticals at HER Club</h2>
+        <p class="hint text-center"><span class="hint-badge">Filter or swipe to explore domains</span></p>
+        <div class="mobile-domain-filters" id="mobileDomainFilters" role="tablist" aria-label="Filter research domains"></div>
+        <div class="mobile-domain-scroller" id="mobileDomainCards"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERKS -->
+  <section class="section section-tint" id="perks">
+    <div class="container-xxl">
+      <h2 class="sec-title reveal">Perks of joining HER Club</h2>
+      <div class="perk-tabs" id="perkTabs" role="tablist" aria-label="Perks"></div>
+      <div class="perk-stage">
+        <button type="button" class="perk-arrow" id="perkPrev" aria-label="Previous perk">&lsaquo;</button>
+        <div class="perk-card" id="perkCard" role="tabpanel" aria-live="polite">
+          <div class="perk-art" id="perkArt"></div>
+          <div class="perk-body">
+            <h3 id="perkTitle"></h3>
+            <p id="perkDesc"></p>
+            <ul id="perkList" class="perk-list"></ul>
+            <a href="/matchmaking" data-route="/matchmaking" class="btn-grad" id="perkBtn">Understand more <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <button type="button" class="perk-arrow" id="perkNext" aria-label="Next perk">&rsaquo;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PEOPLE / LEADS -->
+  <section class="section py-5" id="people">
+    <div class="container-xxl">
+      <h2 class="sec-title reveal">People at the front</h2>
+      <p class="sec-lead reveal mb-4">Faculty mentors and student coordinators guiding research, ventures, and graduate admissions.</p>
+      <div class="people-scroller" id="peopleRow"></div>
+    </div>
+  </section>
+
+  <!-- JOIN CTA -->
+  <section class="join-band py-5" id="join">
+    <div class="container-xxl">
+      <blockquote class="quote reveal">
+        &ldquo;The choice is not Placement vs. Research vs. Entrepreneurship. It is spending four years <span class="grad-text warm">becoming more capable</span>.&rdquo;
+      </blockquote>
+      <form class="signup" id="signup" novalidate>
+        <label for="email" class="visually-hidden">IIIT email ID</label>
+        <input type="email" id="email" name="email" placeholder="Enter your IIIT email-ID..." autocomplete="email" required>
+        <button type="submit" class="btn-grad g-e">Get started</button>
+      </form>
+      <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+</div>
+
+<!-- SCIENTIFIC CORNER WEDGE SCATTER (Home Hero visual accent) -->
+<div class="corner-scatter corner-bl d-none d-md-block" aria-hidden="true">
+  <div class="corner-formulas">
+    <span>&nabla;&times;E = &minus;&part;B/&part;t</span>
+    <span>&Hcirc;|&psi;&rang; = E|&psi;&rang;</span>
+  </div>
+  <i class="bi bi-atom" style="--x:0px; --y:42px; --s:1.05rem;"></i>
+  <i class="bi bi-compass" style="--x:0px; --y:76px; --s:1.1rem;"></i>
+  <i class="bi bi-magnet" style="--x:2px; --y:112px; --s:0.95rem;"></i>
+  <i class="bi bi-lightbulb" style="--x:0px; --y:148px; --s:0.85rem;"></i>
+  <i class="bi bi-infinity" style="--x:2px; --y:182px; --s:0.75rem;"></i>
+  <i class="bi bi-globe-americas" style="--x:30px; --y:44px; --s:0.95rem;"></i>
+  <i class="bi bi-diagram-3" style="--x:28px; --y:80px; --s:0.85rem;"></i>
+  <i class="bi bi-book" style="--x:26px; --y:116px; --s:0.75rem;"></i>
+  <i class="bi bi-journal-code" style="--x:60px; --y:42px; --s:0.8rem;"></i>
+  <i class="bi bi-shield-lock" style="--x:98px; --y:4px; --s:1rem;"></i>
+  <i class="bi bi-binoculars" style="--x:130px; --y:2px; --s:0.9rem;"></i>
+  <i class="bi bi-braces" style="--x:162px; --y:0px; --s:0.8rem;"></i>
+  <i class="bi bi-broadcast" style="--x:192px; --y:2px; --s:0.7rem;"></i>
+  <i class="bi bi-layers" style="--x:114px; --y:28px; --s:0.8rem;"></i>
+  <i class="bi bi-stars" style="--x:146px; --y:24px; --s:0.7rem;"></i>
+</div>
+
+<div class="corner-scatter corner-br d-none d-md-block" aria-hidden="true">
+  <div class="corner-formulas text-end">
+    <span>&Delta;x&middot;&Delta;p &ge; &hbar;/2</span>
+    <span>&Sigma; P(x<sub>i</sub>) = 1</span>
+  </div>
+  <i class="bi bi-cpu" style="--x:0px; --y:42px; --s:1.05rem;"></i>
+  <i class="bi bi-activity" style="--x:0px; --y:76px; --s:1.1rem;"></i>
+  <i class="bi bi-motherboard" style="--x:2px; --y:112px; --s:0.95rem;"></i>
+  <i class="bi bi-rocket-takeoff" style="--x:0px; --y:148px; --s:0.85rem;"></i>
+  <i class="bi bi-bezier2" style="--x:2px; --y:182px; --s:0.75rem;"></i>
+  <i class="bi bi-robot" style="--x:30px; --y:44px; --s:0.95rem;"></i>
+  <i class="bi bi-graph-up" style="--x:28px; --y:80px; --s:0.85rem;"></i>
+  <i class="bi bi-terminal" style="--x:26px; --y:116px; --s:0.75rem;"></i>
+  <i class="bi bi-code-slash" style="--x:60px; --y:42px; --s:0.8rem;"></i>
+  <i class="bi bi-hexagon" style="--x:98px; --y:4px; --s:1rem;"></i>
+  <i class="bi bi-gear" style="--x:130px; --y:2px; --s:0.9rem;"></i>
+  <i class="bi bi-sliders" style="--x:162px; --y:0px; --s:0.8rem;"></i>
+  <i class="bi bi-wifi" style="--x:192px; --y:2px; --s:0.7rem;"></i>
+  <i class="bi bi-lightning-charge" style="--x:114px; --y:28px; --s:0.8rem;"></i>
+  <i class="bi bi-circle-half" style="--x:146px; --y:24px; --s:0.7rem;"></i>
+</div>

@@ -1,0 +1,185 @@
+<!-- View HTML Fragment: views/matchmaking/template.html -->
+<section class="match-wrapper" aria-label="R&amp;D Internship Matchmaking Portal">
+  <!-- 1. HEADER WITH CLEAN ROUTE LINKS -->
+  <header class="match-head-row" id="pageHeader">
+    <div class="match-head-left">
+      <span class="section-icon-box" aria-hidden="true"><i class="bi bi-intersect"></i></span>
+      <div>
+        <h1 class="match-main-heading">R&amp;D INTERNSHIP MATCHMAKING</h1>
+        <span class="match-sub-kicker">Faculty lab availability matched against your active research tags</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. TAG SEARCH CONSOLE + FULL-WIDTH STICKY SLOT + INLINE EXTENSION -->
+  <div class="console-sticky-slot" id="consoleStickySlot">
+    <section class="tag-console-box" id="tagConsoleBox" aria-label="Student Research Tags Search">
+      <div class="console-top-row">
+        <div class="extension-header-bar">
+          <span class="extension-label"><i class="bi bi-tags" aria-hidden="true"></i> Manage Tags</span>
+        </div>
+
+        <div class="tag-search-container" id="tagSearchContainer">
+          <div class="tag-search-field">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input
+              type="text"
+              id="unifiedTagSearch"
+              autocomplete="off"
+              placeholder="Search tags (e.g. Qiskit, PUF) or Enter..."
+              aria-label="Search or add research tags"
+              aria-expanded="false"
+              aria-controls="tagDropdown"
+            />
+          </div>
+
+          <div class="tag-dropdown" id="tagDropdown" role="listbox"></div>
+        </div>
+
+        <div class="tag-pool-wrap thin-tag-scroll" id="selectedTagsRow" aria-label="Active research tags"></div>
+
+        <div class="console-tag-actions">
+          <button type="button" class="mini-ctrl-btn" id="clearTagsBtn" title="Clear all active tags">
+            Clear
+          </button>
+        </div>
+
+        <div class="sticky-only-controls">
+          <select id="stickyStatusSelect" class="sticky-select" aria-label="Filter availability">
+            <option value="all">All Status</option>
+            <option value="open">Open Only</option>
+            <option value="closed">Not Open</option>
+          </select>
+
+          <select id="stickySortSelect" class="sticky-select" aria-label="Sort faculty">
+            <option value="best-match">Best Match</option>
+            <option value="open-first">Open First</option>
+            <option value="most-slots">Most Slots</option>
+            <option value="name-asc">Name A–Z</option>
+          </select>
+
+          <button
+            type="button"
+            class="sticky-expand-btn"
+            id="stickyExpandBtn"
+            aria-expanded="false"
+            aria-controls="consoleExtensionBody"
+            aria-label="Expand tag manager"
+            title="Expand tag manager">
+            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="extension-body" id="consoleExtensionBody">
+        <div class="ext-search-row">
+          <div class="ext-search-wrap">
+            <div class="tag-search-field ext-search-field">
+              <i class="bi bi-search" aria-hidden="true"></i>
+              <input
+                type="text"
+                id="extTagSearch"
+                autocomplete="off"
+                placeholder="Search official tags or type custom &amp; press Enter..."
+                aria-label="Search or add tags"
+              />
+            </div>
+          </div>
+
+          <button type="button" class="ext-mini-btn is-profile-apply" id="extResetBtn" title="Apply tags saved in your profile">
+            <i class="bi bi-stars" aria-hidden="true"></i> Customise for me
+          </button>
+          <button type="button" class="ext-mini-btn" id="extClearBtn">
+            Clear All
+          </button>
+        </div>
+
+        <div class="ext-suggestions-wrap" id="extSuggestionsWrap"></div>
+        <div class="ext-active-tags" id="extActiveTags"></div>
+      </div>
+
+      <div class="console-bottom-bar" style="justify-content: space-between;">
+        <button type="button" class="mini-ctrl-btn is-profile-apply" id="resetTagsBtn" title="Apply tags saved in your profile">
+          <i class="bi bi-stars" aria-hidden="true"></i> Customise for me
+        </button>
+        <div class="status-filter-group" id="statusFilterGroup" role="group" aria-label="Filter by availability status">
+          <button type="button" class="status-filter-btn active" data-status="all">All</button>
+          <button type="button" class="status-filter-btn" data-status="open">
+            <span class="dot-open" aria-hidden="true"></span> Open
+          </button>
+          <button type="button" class="status-filter-btn" data-status="closed">
+            <span class="dot-closed" aria-hidden="true"></span> Not Open
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 3. RESULTS SUMMARY, CARDS/LIST VIEW TOGGLE & SORT BAR -->
+  <div class="results-summary-bar">
+    <span id="resultsSummaryText">Showing <strong>6</strong> Faculty</span>
+
+    <div class="results-controls-right">
+      <div class="view-toggle-group" id="viewToggleGroup" role="group" aria-label="Layout view">
+        <button type="button" class="view-toggle-btn active" data-view="cards" aria-pressed="true" title="Cards view">
+          <i class="bi bi-grid-fill" aria-hidden="true"></i> Cards
+        </button>
+        <button type="button" class="view-toggle-btn" data-view="list" aria-pressed="false" title="List view">
+          <i class="bi bi-list-ul" aria-hidden="true"></i> List
+        </button>
+      </div>
+
+      <div class="sort-control-wrap">
+        <label for="sortFacultySelect"><i class="bi bi-sort-down" aria-hidden="true"></i> Sort:</label>
+        <select id="sortFacultySelect" class="sort-select">
+          <option value="best-match">Best Match</option>
+          <option value="open-first">Open First</option>
+          <option value="most-slots">Most Slots</option>
+          <option value="name-asc">Name (A–Z)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. PROFESSORS GRID -->
+  <section class="prof-grid" id="professorsGrid" aria-label="Matched Professors"></section>
+
+  <!-- EMPTY STATE -->
+  <div class="empty-match-box" id="emptyMatchBox" hidden>
+    <i class="bi bi-search" aria-hidden="true"></i>
+    <h3>No Faculty Match This Filter</h3>
+    <p>Try searching related tags above or switching the availability filter back to All.</p>
+    <button type="button" class="mini-ctrl-btn" id="emptyResetBtn">Reset Filters</button>
+  </div>
+</section>
+
+<!-- 5. PITCH / WAITLIST MODAL -->
+<div class="modal-backdrop" id="pitchModalBackdrop"></div>
+
+<div class="architectural-modal" id="pitchModal" role="dialog" aria-modal="true" aria-labelledby="pitchModalTitle">
+  <div class="modal-header">
+    <div>
+      <span class="modal-kicker" id="pitchModalKicker">FACULTY MATCH</span>
+      <h2 class="modal-title" id="pitchModalTitle">Dr. Faculty Name</h2>
+    </div>
+    <button type="button" class="modal-close-btn" id="closePitchBtn" aria-label="Close Modal">&times;</button>
+  </div>
+
+  <div class="modal-body">
+    <div class="modal-info-strip" id="pitchModalInfo"></div>
+
+    <div class="field-group">
+      <label for="pitchNoteInput" id="pitchNoteLabel">Short Research Pitch (Sent with your HER Club Profile)</label>
+      <textarea id="pitchNoteInput" placeholder="Briefly describe relevant coursework, GitHub repos, or why your tags align with this lab..."></textarea>
+    </div>
+
+    <div class="modal-status-msg" id="pitchStatusMsg"></div>
+  </div>
+
+  <div class="modal-footer">
+    <button type="button" class="modal-btn-line" id="cancelPitchBtn">Close</button>
+    <button type="button" class="modal-btn-grad" id="pitchSubmitBtn">
+      Send Pitch <i class="bi bi-send" aria-hidden="true"></i>
+    </button>
+  </div>
+</div>

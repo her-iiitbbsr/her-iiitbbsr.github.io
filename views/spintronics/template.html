@@ -1,0 +1,54 @@
+<!-- View HTML Fragment: views/spintronics/template.html -->
+<div class="domain-page-main" id="domainPageMain">
+  <div class="container-xxl">
+    <div class="domain-split-grid" id="domainSplitGrid">
+      <div class="domain-primary-col">
+        <section class="domain-hero-panel">
+          <div class="domain-banner">
+            <img id="domainBannerImg" src="" alt="" />
+          </div>
+          <div class="domain-head-row">
+            <div class="domain-title-icon" aria-hidden="true">
+              <i id="domainTitleIcon" class="bi bi-magnet"></i>
+            </div>
+            <div class="domain-title-stack">
+              <h1 class="domain-main-title" id="domainMainTitle">Loading...</h1>
+              <span class="domain-kicker" id="domainKicker"></span>
+            </div>
+          </div>
+          <p class="domain-overview-text" id="domainOverviewText"></p>
+        </section>
+
+        <section>
+          <div class="arch-sec-head">
+            <h2 class="arch-sec-title"><i class="bi bi-diagram-3" aria-hidden="true"></i> Research Personnel</h2>
+            <span class="arch-sec-count" id="facultyCount"></span>
+          </div>
+          <div class="faculty-grid" id="facultyGrid"></div>
+        </section>
+
+        <section>
+          <div class="arch-sec-head">
+            <h2 class="arch-sec-title"><i class="bi bi-mortarboard" aria-hidden="true"></i> Students</h2>
+            <span class="arch-sec-count" id="studentsCount"></span>
+          </div>
+          <div class="member-grid" id="memberGrid"></div>
+        </section>
+      </div>
+
+      <aside class="blog-aside">
+        <div class="arch-sec-head">
+          <h2 class="arch-sec-title"><i class="bi bi-journal-code" aria-hidden="true"></i> Recent Blog Articles</h2>
+        </div>
+        <div class="blog-filters" id="blogFilterRow"></div>
+        <div class="blog-list-col blog-feed-container" id="domainBlogFeed" data-auto-load="false" data-limit="5"></div>
+      </aside>
+    </div>
+
+    <div class="domain-not-found d-none" id="domainNotFound">
+      <h2>Domain Not Found</h2>
+      <p class="text-muted">The requested research vertical does not exist. Select a vertical from the navigation bar.</p>
+      <a href="/" data-route="/" data-scroll="domains" class="btn nav-cta mt-2">Explore Domains</a>
+    </div>
+  </div>
+</div>

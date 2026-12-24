@@ -1,0 +1,210 @@
+<!-- View HTML Fragment: views/login/template.html -->
+<div class="login-main">
+  <section class="login-shell" aria-labelledby="loginHeading">
+    <div class="login-top-bar"></div>
+    <div class="login-body">
+      <div class="login-kicker">
+        <i class="bi bi-shield-check" aria-hidden="true"></i>
+        <span>HER Club &middot; IIIT Bhubaneswar</span>
+      </div>
+
+      <h1 class="login-title" id="loginHeading">Member Sign In</h1>
+      <p class="login-sub" id="loginSub">
+        Step 1: Sign in with your institute Google account. Step 2: Confirm your student profile details to unlock Matchmaking, Resources, Blog Editor, and your Student Profile.
+      </p>
+
+      <!-- Step 1: Google OAuth Sign-In (Live GIS when GOOGLE_CLIENT_ID set, plus ID Token / Demo fallback) -->
+      <div id="stepGoogle" class="google-step-box">
+        <div id="gisButtonWrap" style="display:flex;justify-content:center;"></div>
+        <div id="gisConfigHint" class="form-hint" style="display:none;padding:0.65rem 0.75rem;border:1px dashed var(--line);background:var(--tint);">
+          Backend connected. Add your <code>GOOGLE_CLIENT_ID</code> in <code>js/api-config.js</code> to enable the Google Sign-In button, or paste a Google ID Token below.
+        </div>
+
+        <details id="tokenAuthDetails" style="display:none;border:1.5px solid var(--line);padding:0.75rem;background:var(--tint);">
+          <summary style="cursor:pointer;font-family:var(--mono);font-size:0.74rem;font-weight:700;">
+            Sign in with Google ID Token (<code>POST /api/auth/login</code>)
+          </summary>
+          <div style="display:flex;flex-direction:column;gap:0.55rem;margin-top:0.65rem;">
+            <input id="googleTokenInput" type="text" placeholder="Paste Google OAuth id_token JWT..." style="width:100%;padding:0.55rem 0.7rem;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-family:var(--mono);font-size:0.76rem;" />
+            <button type="button" class="mini-add-btn" id="btnVerifyToken" style="align-self:flex-start;">
+              Verify Token &amp; Sign In
+            </button>
+          </div>
+        </details>
+
+        <button type="button" class="google-oauth-btn" id="googleSignInBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.2-1.4 3.6-5.4 3.6-3.2 0-5.9-2.7-5.9-6s2.7-6 5.9-6c1.8 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.2 14.6 2.3 12 2.3 6.6 2.3 2.3 6.6 2.3 12s4.3 9.7 9.7 9.7c5.6 0 9.3-3.9 9.3-9.5 0-.6-.1-1.1-.2-1.6H12z"/>
+          </svg>
+          <span id="googleSignInBtnLabel">Continue with Google</span>
+        </button>
+        <div class="form-error" id="googleAuthError" role="alert"></div>
+        <span class="form-hint">Institute students only — sign in with your <code>@iiit-bh.ac.in</code> Google account.</span>
+      </div>
+
+      <!-- Step 2: Create Student Profile (1:1 Schema Parity with Edit Profile) -->
+      <form id="onboardingForm" class="is-hidden" novalidate>
+        <div class="google-badge" id="googleConnectedBadge">
+          <i class="bi bi-check-circle-fill" style="color:#1db954" aria-hidden="true"></i>
+          <span id="googleConnectedText">Google account verified</span>
+          <button type="button" class="google-switch-btn" id="switchGoogleBtn">Change</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="inputName">Full Name</label>
+            <input id="inputName" name="name" type="text" required placeholder="Mouktik Panda" />
+          </div>
+
+          <div class="form-field">
+            <label for="inputStudentId">Student ID</label>
+            <input id="inputStudentId" name="student_id" type="text" required placeholder="B126116" />
+            <span class="form-hint" id="studentIdHint">Auto-extracted &amp; locked from @iiit-bh.ac.in mail</span>
+          </div>
+
+          <div class="form-field">
+            <label for="inputEmail">Email Address</label>
+            <input id="inputEmail" name="email" type="email" required disabled />
+            <span class="form-hint">Linked from Google Sign-In</span>
+          </div>
+
+          <div class="form-field">
+            <label>Verticals</label>
+            <div id="loginVerticalPicker"></div>
+            <span class="form-hint">Choose 1 or more HER Club verticals</span>
+          </div>
+
+          <div class="form-field full">
+            <label for="inputDesc">Bio</label>
+            <textarea id="inputDesc" name="desc" rows="3" placeholder="Write about yourself, your research interests, or collaborations..." required></textarea>
+          </div>
+
+          <div class="form-field full">
+            <label>Research &amp; Focus Tags</label>
+            <div id="loginTagPicker"></div>
+            <span class="form-hint">Search existing tags or type a custom tag and press Enter</span>
+          </div>
+
+          <div class="form-field full">
+            <label>Portfolio Links</label>
+            <div class="portfolio-editor-list" id="loginPortfolioList"></div>
+
+            <div class="login-portfolio-panel" style="margin-top:0.25rem;">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="newPortLabelSelect">Link Name</label>
+                  <select id="newPortLabelSelect" aria-label="Choose portfolio link name">
+                    <option value="GitHub">GitHub</option>
+                    <option value="LinkedIn">LinkedIn</option>
+                    <option value="Google Scholar">Google Scholar</option>
+                    <option value="ORCID">ORCID</option>
+                    <option value="Portfolio">Portfolio</option>
+                    <option value="Codeforces">Codeforces</option>
+                    <option value="LeetCode">LeetCode</option>
+                    <option value="X / Twitter">X / Twitter</option>
+                    <option value="__custom__">Custom...</option>
+                  </select>
+                  <input id="newPortLabelCustom" type="text" placeholder="Enter custom link name" style="display:none;margin-top:0.4rem;" />
+                </div>
+                <div class="form-field">
+                  <label for="newPortUrl">URL</label>
+                  <input id="newPortUrl" type="url" placeholder="https://..." />
+                </div>
+              </div>
+              <div>
+                <button type="button" class="mini-add-btn" id="btnAddLoginPort">
+                  <i class="bi bi-plus-lg" aria-hidden="true"></i> Add Link
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-error" id="formError" role="alert"></div>
+
+        <button type="submit" class="submit-btn" id="submitLoginBtn">
+          <span>Create Profile &amp; Sign In</span>
+          <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </button>
+      </form>
+
+      <!-- Active Session View -->
+      <div class="session-card" id="activeSessionCard">
+        <div class="session-meta" id="sessionMeta"></div>
+
+        <!-- Backend DB Status & Vertical Seeder (visible when connected to Render backend) -->
+        <div id="backendSyncBox" style="display:none;border:1.5px solid var(--line);padding:0.85rem;background:var(--tint);flex-direction:column;gap:0.55rem;">
+          <div style="font-family:var(--mono);font-size:0.74rem;font-weight:700;text-transform:uppercase;">
+            Render Backend Status
+          </div>
+          <div id="backendSyncStatus" class="form-hint" style="font-size:0.74rem;">Checking backend database...</div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <button type="button" class="mini-add-btn" id="btnSeedVerticals" style="display:none;">
+              <i class="bi bi-cloud-upload" aria-hidden="true"></i> Seed 7 HER Verticals &amp; Tags
+            </button>
+            <button type="button" class="mini-add-btn" id="btnRefreshBackendStatus">
+              <i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Refresh Status
+            </button>
+          </div>
+        </div>
+
+        <div class="session-links">
+          <a class="session-link-btn" href="/profile" data-route="/profile"><i class="bi bi-person-badge" aria-hidden="true"></i> Student Profile</a>
+          <a class="session-link-btn" href="/matchmaking" data-route="/matchmaking"><i class="bi bi-people" aria-hidden="true"></i> Matchmaking</a>
+          <a class="session-link-btn" href="/resources" data-route="/resources"><i class="bi bi-folder2-open" aria-hidden="true"></i> Resources</a>
+          <a class="session-link-btn" href="/blog-editor" data-route="/blog-editor"><i class="bi bi-pencil-square" aria-hidden="true"></i> Write Blog</a>
+        </div>
+        <button type="button" class="submit-btn" id="sessionLogoutBtn">
+          <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Simulated Google Account Chooser Modal (Dummy OAuth) -->
+<div class="google-modal-backdrop" id="googleChooserBackdrop" role="dialog" aria-modal="true" aria-labelledby="googleChooserHeading">
+  <div class="google-chooser-card">
+    <div class="google-chooser-head">
+      <span class="google-chooser-title" id="googleChooserHeading">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.2-1.4 3.6-5.4 3.6-3.2 0-5.9-2.7-5.9-6s2.7-6 5.9-6c1.8 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.2 14.6 2.3 12 2.3 6.6 2.3 2.3 6.6 2.3 12s4.3 9.7 9.7 9.7c5.6 0 9.3-3.9 9.3-9.5 0-.6-.1-1.1-.2-1.6H12z"/>
+        </svg>
+        <span>Choose a Google account</span>
+      </span>
+      <button type="button" class="google-chooser-close" id="closeGoogleChooserBtn" aria-label="Close">✕</button>
+    </div>
+    <div class="form-hint">Simulated Firebase Google Sign-In &middot; Select a student account to continue to HER Club:</div>
+    <div class="google-account-list">
+      <button type="button" class="google-account-option" data-g-email="b126116@iiit-bh.ac.in" data-g-name="Mouktik Panda">
+        <span class="google-account-avatar">MP</span>
+        <span class="google-account-meta">
+          <span class="google-account-name">Mouktik Panda</span>
+          <span class="google-account-email">b126116@iiit-bh.ac.in</span>
+        </span>
+      </button>
+      <button type="button" class="google-account-option" data-g-email="b125042@iiit-bh.ac.in" data-g-name="Arman Rath">
+        <span class="google-account-avatar">AR</span>
+        <span class="google-account-meta">
+          <span class="google-account-name">Arman Rath</span>
+          <span class="google-account-email">b125042@iiit-bh.ac.in</span>
+        </span>
+      </button>
+      <button type="button" class="google-account-option" data-g-email="b125088@iiit-bh.ac.in" data-g-name="Ananya Mohanty">
+        <span class="google-account-avatar">AM</span>
+        <span class="google-account-meta">
+          <span class="google-account-name">Ananya Mohanty</span>
+          <span class="google-account-email">b125088@iiit-bh.ac.in</span>
+        </span>
+      </button>
+      <button type="button" class="google-account-option" data-g-email="b225034@iiit-bh.ac.in" data-g-name="Siddharth Nayak">
+        <span class="google-account-avatar">SN</span>
+        <span class="google-account-meta">
+          <span class="google-account-name">Siddharth Nayak</span>
+          <span class="google-account-email">b225034@iiit-bh.ac.in</span>
+        </span>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,41 @@
+{
+  "title": "BLOG HEADER",
+  "author": "ARMAN RATH",
+  "authorUrl": "/profile/B125042",
+  "date": "27 Nov 2026",
+  "domainToken": "var(--g-h)",
+  "tags": [
+    "Quantum Cryptography",
+    "PQC",
+    "IBM QISKIT"
+  ],
+  "coverUrl": "images/blogSamp.png",
+  "slug": "blog-header",
+  "recentArticles": [
+    {
+      "title": "Lattice-Based Cryptography & NIST PQC",
+      "author": "Arman Rath",
+      "authorUrl": "/profile/B125042",
+      "date": "24 November 2026",
+      "url": "/blog/blog-pqc-lattice-02",
+      "tags": ["Quantum Cryptography", "PQC", "ML-KEM"]
+    },
+    {
+      "title": "Quantum Random Number Generation on Qiskit",
+      "author": "Arman Rath",
+      "authorUrl": "/profile/B125042",
+      "date": "19 November 2026",
+      "url": "/blog/blog-qrng-hadamard-03",
+      "tags": ["IBM QISKIT", "Quantum Circuits", "QKD"]
+    },
+    {
+      "title": "Multimodal Infrared & Visible Image Fusion",
+      "author": "Mouktik Panda",
+      "authorUrl": "/profile/B126116",
+      "date": "25 November 2026",
+      "url": "/blog/blog-vision-fusion-04",
+      "tags": ["Image Fusion", "Deep Learning"]
+    }
+  ],
+  "content": "# BLOG HEADING\n\n[TOC]\n\n> [!ABSTRACT]\n> This technical note demonstrates **BB84 Quantum Key Distribution** state preparation on **IBM Qiskit**, evaluating theoretical Quantum Bit Error Rate (QBER) thresholds[^1] and hybrid post-quantum encapsulation using ML-KEM-768[^2].\n\nLorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset's Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining ==essentially unchanged==.\n\n![Quantum Circuit Entanglement Diagram](images/quantum_ban.png \"Simulated BB84 Quantum State Preparation\")\n\n## Circuit Synthesis & Basis Reconciliation\n\nWhen simulating **BB84 Quantum Key Distribution** in **IBM Qiskit**, Alice encodes classical bits into non-orthogonal quantum states across the rectilinear ($Z$) and diagonal ($X$) bases before transmitting them over a quantum channel:\n\n$$|+\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle + |1\\rangle), \\qquad |-\\rangle = \\frac{1}{\\sqrt{2}}(|0\\rangle - |1\\rangle) \\tag{1}$$\n\n> [!THEOREM] No-Cloning Theorem (Wootters–Zurek, 1982)\n> There exists no unitary operator $U$ capable of copying an arbitrary unknown quantum state $|\\psi\\rangle$ such that $U(|\\psi\\rangle \\otimes |0\\rangle) = |\\psi\\rangle \\otimes |\\psi\\rangle$ for all $|\\psi\\rangle \\in \\mathcal{H}$.\n\n```python\nfrom qiskit import QuantumCircuit\n\n# Prepare qubit in diagonal superposition state |+>\nqc = QuantumCircuit(1, 1)\nqc.h(0)\nqc.barrier()\nqc.measure(0, 0)\nprint(qc.draw())\n```\n\n### Protocol Transmission Pipeline\n\n```mermaid\nflowchart LR\n    A[\"Alice: Random Bits & Bases (Z / X)\"] --> B[\"Quantum Channel (Fiber / Free-Space)\"]\n    B --> C[\"Bob: Random Basis Measurement\"]\n    C --> D[\"Classical Sifting & QBER Check\"]\n    D --> E[\"Hybrid ML-KEM-768 Key Derivation\"]\n```\n\n<details>\n<summary>Expand Derivation: Intercept-Resend QBER Bound</summary>\n\nWhen an eavesdropper (Eve) measures in a randomly chosen basis, she guesses incorrectly with probability $P = 0.5$. In those instances, Bob's subsequent measurement in Alice's original basis yields an inverted bit with conditional probability $0.5$, producing an overall error rate:\n\n$$\\text{QBER}_{\\text{Eve}} = \\frac{1}{2} \\times \\frac{1}{2} = 0.25 \\quad (25\\%)$$\n\n</details>\n\n### Protocol Benchmarks & Checklist\n\n| Metric | Ideal Channel | With Intercept-Resend Eve | Status |\n| :--- | :---: | :---: | :--- |\n| Key Sifting Efficiency | $50.0\\%$ | $50.0\\%$ | Verified |\n| Expected QBER | $< 1.5\\%$ | $\\approx 25.0\\%$ | Alert Triggered |\n| Post-Quantum Hybrid | $\\text{ML-KEM-768}$ | $\\text{ML-KEM-768}$ | Active |\n\n- [x] Initialize 1024-shot `AerSimulator` backend\n- [x] Verify sifted key correlation across matching bases\n- [ ] Benchmark lattice-based key encapsulation overhead\n\n[^1]: C. H. Bennett and G. Brassard, *\"Quantum cryptography: Public key distribution and coin tossing,\"* Proceedings of IEEE International Conference on Computers, Systems and Signal Processing, pp. 175–179, 1984.\n[^2]: NIST FIPS 203, *\"Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM),\"* National Institute of Standards and Technology, 2024."
+}

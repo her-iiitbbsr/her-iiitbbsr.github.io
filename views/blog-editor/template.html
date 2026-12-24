@@ -1,0 +1,413 @@
+<!-- View HTML Fragment: views/blog-editor/template.html -->
+<div class="editor-shell" id="editorShell" style="--g-domain: var(--g-h);">
+  <!-- TOP EDITOR CONTROL BAR -->
+  <header class="editor-topbar" aria-label="Editor controls">
+    <div class="editor-topbar-left">
+      <div class="mode-switcher" role="tablist" aria-label="Editor View Mode">
+        <button type="button" class="mode-tab-btn active" id="tabVisual" data-mode="visual" role="tab" aria-selected="true" aria-controls="panelVisual" tabindex="0">
+          <i class="bi bi-pencil-square" aria-hidden="true"></i> Visual
+        </button>
+        <button type="button" class="mode-tab-btn" id="tabCode" data-mode="code" role="tab" aria-selected="false" aria-controls="panelCode" tabindex="-1">
+          <i class="bi bi-layout-split" aria-hidden="true"></i> Markdown + Preview
+        </button>
+        <button type="button" class="mode-tab-btn" id="tabPresent" data-mode="present" role="tab" aria-selected="false" aria-controls="panelPresent" tabindex="-1">
+          <i class="bi bi-easel2" aria-hidden="true"></i> Present
+        </button>
+      </div>
+    </div>
+
+    <div class="editor-topbar-right">
+      <input type="file" id="importMdFileInput" accept=".md" hidden />
+      <button type="button" class="ed-action-btn" id="btnImportMd" title="Import a .md file">
+        <i class="bi bi-upload" aria-hidden="true"></i> <span class="d-none d-sm-inline">Import</span>
+      </button>
+      <button type="button" class="ed-action-btn primary" id="btnPublishBlog" title="Publish article to backend">
+        <i class="bi bi-cloud-upload" aria-hidden="true"></i> <span class="d-none d-sm-inline">Publish</span>
+      </button>
+      <button type="button" class="ed-action-btn ed-theme-btn" id="btnOpenHelp" aria-label="Help and keyboard shortcuts" title="Help &amp; Shortcuts">
+        <i class="bi bi-question-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- CDN DEPENDENCY WARNING BANNER -->
+  <div class="ed-system-banner warn" id="depWarningBanner" role="alert" style="display: none;">
+    <span id="depWarningText"></span>
+    <button type="button" class="ve-mini-btn" id="depWarningClose" aria-label="Dismiss warning">&times;</button>
+  </div>
+
+  <!-- UNIVERSAL EDITABLE BLOG HERO BANNER (hidden in Present mode) -->
+  <section class="editor-hero" id="editorHeroHeader" aria-label="Article metadata">
+    <div class="editor-hero-pattern" aria-hidden="true"></div>
+    <img src="" alt="Blog cover preview" class="editor-hero-bg" id="heroBannerImg" style="display: none;" />
+    <div class="editor-hero-tint" aria-hidden="true"></div>
+    <div class="hero-drop-overlay" aria-hidden="true">
+      <i class="bi bi-cloud-arrow-up"></i> Drop cover image here (PNG, JPEG, WebP, GIF, max 2 MB)
+    </div>
+
+    <div class="editor-hero-controls">
+      <select class="hero-domain-select" id="domainThemeSelect" aria-label="Select Domain Theme">
+        <option value="var(--g-h)" selected>Domain: Quantum Info &amp; Computation</option>
+        <option value="linear-gradient(135deg,#06281c,#1db954 55%,#ffff8a)">Domain: AI &amp; Computer Vision</option>
+        <option value="linear-gradient(135deg,#12151f,#34456b 40%,#b3182f 70%,#ffc2ab)">Domain: Geoscience &amp; Remote Sensing</option>
+        <option value="linear-gradient(135deg,#1c2a10,#7d8a12 55%,#f1e27a)">Domain: Hardware &amp; Cybersecurity</option>
+        <option value="linear-gradient(135deg,#4a1050,#b3345f 40%,#f9a35a 72%,#ffd7bf)">Domain: Nanoelectronics &amp; VLSI</option>
+        <option value="linear-gradient(135deg,#1a1450,#6b3fc0 40%,#f857d0 75%,#ffc2c8)">Domain: Spintronics &amp; Quantum Materials</option>
+        <option value="linear-gradient(135deg,#3b2414,#a8842c 55%,#fdeeb4)">Domain: Robotics &amp; Autonomous Systems</option>
+      </select>
+      <input type="text" class="hero-domain-select" id="heroCoverUrlInput" value="" placeholder="Top Image URL or drop image..." aria-label="Top cover image URL" />
+      <input type="file" id="heroCoverFileInput" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" hidden />
+      <button type="button" class="hero-chip-control" id="btnUploadCover" title="Upload top cover image (or drag &amp; drop onto banner)">
+        <i class="bi bi-upload" aria-hidden="true"></i> Upload Cover
+      </button>
+      <button type="button" class="hero-chip-control" id="btnResetCover" style="display: none;" aria-label="Remove cover image" title="Remove cover image">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="editor-hero-inner">
+      <input type="text" class="hero-title-input" id="heroTitleInput" value="" placeholder="ENTER BLOG TITLE..." aria-label="Article title" />
+
+      <div class="hero-meta-row">
+        <input type="text" class="hero-meta-input" id="heroAuthorInput" value="" placeholder="LEAD / AUTHOR NAME" aria-label="Author name" readonly tabindex="-1" style="border-color:transparent;cursor:default;pointer-events:none;" />
+        <input type="text" class="hero-meta-input" id="heroAuthorUrlInput" value="" placeholder="AUTHOR PROFILE URL" aria-label="Author profile URL" hidden />
+        <span aria-hidden="true">|</span>
+        <input type="text" class="hero-meta-input" id="heroDateInput" value="" placeholder="DD MMM YYYY" aria-label="Publication date" readonly tabindex="-1" style="border-color:transparent;cursor:default;pointer-events:none;" />
+      </div>
+
+      <p class="hero-validation-msg" id="metaValidationMsg" role="status" aria-live="polite"></p>
+
+      <div class="hero-tags-editor" id="heroTagsContainer" aria-label="Article tags" style="display:none;">
+        <input type="text" class="hero-tag-add-input" id="heroTagAddInput" placeholder="+ Add tag..." aria-label="Add tag and press Enter" />
+      </div>
+      <div id="blogTagPicker" style="margin-top:0.55rem;max-width:540px;"></div>
+    </div>
+  </section>
+
+  <!-- FIND & REPLACE BAR -->
+  <div class="find-replace-bar" id="findReplaceBar" role="region" aria-label="Find and replace" style="display: none;">
+    <input type="text" class="fr-input" id="findQueryInput" placeholder="Find text..." aria-label="Find text" />
+    <input type="text" class="fr-input" id="replaceValueInput" placeholder="Replace with..." aria-label="Replace with" />
+    <button type="button" class="ve-mini-btn" id="btnFindNext">Find Next</button>
+    <button type="button" class="ve-mini-btn" id="btnReplaceOne">Replace</button>
+    <button type="button" class="ve-mini-btn" id="btnReplaceAll">Replace All</button>
+    <span class="fr-count" id="findResultStat"></span>
+    <button type="button" class="ve-mini-btn" id="btnCloseFind" aria-label="Close find and replace">&times;</button>
+  </div>
+
+  <!-- RICH FORMATTING & SCIENTIFIC TOOLBAR (Visual Editor Mode) -->
+  <div class="visual-toolbar" id="visualToolbar" role="toolbar" aria-label="Formatting and scientific blocks">
+    <div class="v-tool-group">
+      <button type="button" class="v-tool-btn" id="btnUndo" title="Undo (Ctrl+Z)" aria-label="Undo"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button>
+      <button type="button" class="v-tool-btn" id="btnRedo" title="Redo (Ctrl+Y)" aria-label="Redo"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i></button>
+    </div>
+
+    <div class="v-tool-group">
+      <button type="button" class="v-tool-btn" data-cmd="bold" title="Bold (Ctrl+B)" aria-label="Bold"><i class="bi bi-type-bold" aria-hidden="true"></i></button>
+      <button type="button" class="v-tool-btn" data-cmd="italic" title="Italic (Ctrl+I)" aria-label="Italic"><i class="bi bi-type-italic" aria-hidden="true"></i></button>
+      <button type="button" class="v-tool-btn" data-cmd="underline" title="Underline" aria-label="Underline"><i class="bi bi-type-underline" aria-hidden="true"></i></button>
+      <button type="button" class="v-tool-btn" data-cmd="strikeThrough" title="Strikethrough" aria-label="Strikethrough"><i class="bi bi-type-strikethrough" aria-hidden="true"></i></button>
+      <button type="button" class="v-tool-btn" data-cmd="superscript" title="Superscript" aria-label="Superscript">x<sup>2</sup></button>
+      <button type="button" class="v-tool-btn" data-cmd="subscript" title="Subscript" aria-label="Subscript">x<sub>2</sub></button>
+      <button type="button" class="v-tool-btn" data-cmd="highlight" title="Highlight Text" aria-label="Highlight"><i class="bi bi-highlighter" aria-hidden="true"></i></button>
+      <button type="button" class="v-tool-btn" data-cmd="inlineCode" title="Inline Code" aria-label="Inline code"><i class="bi bi-code" aria-hidden="true"></i></button>
+      <button type="button" class="v-tool-btn" id="btnInsertLink" title="Insert Hyperlink (Ctrl+K)" aria-label="Insert hyperlink"><i class="bi bi-link-45deg" aria-hidden="true"></i></button>
+      <button type="button" class="v-tool-btn" data-cmd="removeFormat" title="Clear Formatting" aria-label="Clear formatting"><i class="bi bi-eraser" aria-hidden="true"></i></button>
+    </div>
+
+    <div class="v-tool-group">
+      <button type="button" class="v-tool-btn" data-cmd="formatBlock" data-val="H1" title="Title Heading (H1)">H1</button>
+      <button type="button" class="v-tool-btn" data-cmd="formatBlock" data-val="H2" title="Section Heading (H2)">H2</button>
+      <button type="button" class="v-tool-btn" data-cmd="formatBlock" data-val="H3" title="Subsection Heading (H3)">H3</button>
+      <button type="button" class="v-tool-btn" data-cmd="formatBlock" data-val="H4" title="Minor Heading (H4)">H4</button>
+      <button type="button" class="v-tool-btn" data-cmd="formatBlock" data-val="P" title="Normal Paragraph">P</button>
+    </div>
+
+    <div class="v-tool-group">
+      <button type="button" class="v-tool-btn" data-cmd="insertUnorderedList" title="Bullet List" aria-label="Bullet list"><i class="bi bi-list-ul" aria-hidden="true"></i></button>
+      <button type="button" class="v-tool-btn" data-cmd="insertOrderedList" title="Numbered List" aria-label="Numbered list"><i class="bi bi-list-ol" aria-hidden="true"></i></button>
+      <button type="button" class="v-tool-btn" data-cmd="taskList" title="Task Checklist" aria-label="Task checklist"><i class="bi bi-check2-square" aria-hidden="true"></i></button>
+      <button type="button" class="v-tool-btn" data-cmd="formatBlock" data-val="BLOCKQUOTE" title="Blockquote" aria-label="Blockquote"><i class="bi bi-quote" aria-hidden="true"></i></button>
+      <button type="button" class="v-tool-btn" data-cmd="insertHorizontalRule" title="Divider Line" aria-label="Horizontal divider"><i class="bi bi-hr" aria-hidden="true"></i></button>
+    </div>
+
+    <div class="v-tool-group">
+      <button type="button" class="v-tool-btn accent-insert" id="btnInsertFormula" title="Insert Equation or Inline Formula">
+        <i class="bi bi-calculator" aria-hidden="true"></i> Formula
+      </button>
+      <button type="button" class="v-tool-btn accent-insert" id="btnInsertCodeBlock" title="Insert Syntax-Highlighted Code Block">
+        <i class="bi bi-code-square" aria-hidden="true"></i> Code
+      </button>
+      <button type="button" class="v-tool-btn accent-insert" id="btnInsertMermaid" title="Visual Flowchart &amp; Diagram Builder">
+        <i class="bi bi-diagram-3" aria-hidden="true"></i> Flowchart
+      </button>
+      <button type="button" class="v-tool-btn accent-insert" id="btnInsertCallout" title="Insert Abstract / Theorem / Note Callout">
+        <i class="bi bi-infinity" aria-hidden="true"></i> Callout
+      </button>
+      <button type="button" class="v-tool-btn accent-insert" id="btnInsertDetails" title="Insert Collapsible Derivation / Proof">
+        <i class="bi bi-caret-down-square" aria-hidden="true"></i> Derivation
+      </button>
+      <button type="button" class="v-tool-btn accent-insert" id="btnInsertTable" title="Insert Data Table">
+        <i class="bi bi-table" aria-hidden="true"></i> Table
+      </button>
+      <button type="button" class="v-tool-btn accent-insert" id="btnInsertFootnote" title="Insert Citation Footnote">
+        <i class="bi bi-journal-bookmark" aria-hidden="true"></i> Cite
+      </button>
+      <button type="button" class="v-tool-btn accent-insert" id="btnInsertToc" title="Insert Auto Table of Contents">
+        <i class="bi bi-list-nested" aria-hidden="true"></i> TOC
+      </button>
+    </div>
+
+    <div class="v-tool-group">
+      <button type="button" class="v-tool-btn accent-insert" id="btnOpenFind" title="Find and Replace (Ctrl+F)">
+        <i class="bi bi-search" aria-hidden="true"></i> Find
+      </button>
+    </div>
+  </div>
+
+  <!-- EDITOR WORKSPACE -->
+  <div class="editor-workspace-wrap" id="editorMainLandmark">
+    <div class="container-xxl">
+      <div class="ed-info-notice" id="unsupportedSyntaxBar" style="display: none;">
+        <i class="bi bi-shield-check" aria-hidden="true"></i>
+        <span>Some raw HTML or external link blocks are preserved safely as source blocks so nothing is silently altered.</span>
+      </div>
+
+      <!-- 1. Visual WYSIWYG Editor Panel -->
+      <div class="editor-canvas-card" id="panelVisual" role="tabpanel" aria-labelledby="tabVisual">
+        <button type="button" class="block-gutter-handle" id="blockGutterHandle" draggable="true" title="Drag block to reorder" aria-label="Drag block to reorder" style="display: none;">⋮⋮</button>
+        <div class="visual-editor-surface markdown-body" id="visualEditor" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="Visual article editor"></div>
+      </div>
+
+      <!-- 2. Side-by-Side Markdown + Live Preview Panel -->
+      <div class="code-split-pane" id="panelCode" role="tabpanel" aria-labelledby="tabCode" hidden>
+        <div class="code-mobile-tabs d-lg-none" role="tablist" aria-label="Code or preview pane">
+          <button type="button" class="ve-mini-btn active" id="btnMobileSrcPane">Source</button>
+          <button type="button" class="ve-mini-btn" id="btnMobilePrevPane">Live Preview</button>
+        </div>
+
+        <div class="code-split-col code-source-col" id="codeSourceCol">
+          <div class="code-pane-header">
+            <span><i class="bi bi-markdown-fill" aria-hidden="true"></i> MARKDOWN + LATEX SOURCE</span>
+            <span class="code-pane-hint">Tab = 2 spaces &middot; Canonical text</span>
+          </div>
+          <textarea class="raw-md-textarea" id="rawMarkdownCode" spellcheck="false" aria-label="Markdown and LaTeX source editor" placeholder="# Write Markdown &amp; LaTeX here, or switch to Visual mode..."></textarea>
+        </div>
+
+        <div class="code-split-col code-preview-col" id="codePreviewCol">
+          <div class="code-pane-header">
+            <span><i class="bi bi-eye" aria-hidden="true"></i> LIVE RENDERED PREVIEW</span>
+            <span class="code-pane-hint">Shared Parser &middot; KaTeX &middot; Mermaid</span>
+          </div>
+          <div class="code-live-preview markdown-body" id="codeLivePreview">
+            <p class="preview-empty-hint">Live preview will appear here as you type...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Present / Reader Preview Panel -->
+      <section class="present-mode-view" id="panelPresent" role="tabpanel" aria-labelledby="tabPresent" hidden>
+        <header class="blog-hero-banner">
+          <img src="" alt="Blog cover" class="blog-hero-bg" id="presentHeroBg" style="display: none;" />
+          <div class="blog-hero-tint" aria-hidden="true"></div>
+          <div class="blog-hero-content">
+            <h1 class="blog-hero-title" id="presentHeroTitle">UNTITLED ARTICLE</h1>
+            <div class="blog-hero-meta" id="presentHeroMeta"></div>
+            <div class="blog-hero-tags" id="presentHeroTags"></div>
+          </div>
+        </header>
+
+        <div class="blog-page-main">
+          <div class="container-xxl">
+            <div class="blog-split-grid">
+              <article class="markdown-article-col">
+                <div class="markdown-body" id="presentRenderTarget"></div>
+              </article>
+              <aside class="blog-aside" aria-label="Article outline and metrics">
+                <h2 class="aside-sec-title">DOCUMENT OUTLINE</h2>
+                <div class="present-outline-box" id="presentOutlineList">
+                  <p class="present-outline-empty">Add H2 or H3 headings to populate the outline.</p>
+                </div>
+                <h2 class="aside-sec-title mt-4">ARTICLE METRICS</h2>
+                <div class="present-metrics-box" id="presentMetricsBox"></div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- FLOATING SELECTION BUBBLE TOOLBAR -->
+  <div class="floating-sel-bar" id="floatingSelBar" role="toolbar" aria-label="Text formatting">
+    <button type="button" class="fsb-btn" data-fcmd="bold" title="Bold (Ctrl+B)" aria-label="Bold"><i class="bi bi-type-bold" aria-hidden="true"></i></button>
+    <button type="button" class="fsb-btn" data-fcmd="italic" title="Italic (Ctrl+I)" aria-label="Italic"><i class="bi bi-type-italic" aria-hidden="true"></i></button>
+    <button type="button" class="fsb-btn" data-fcmd="strikeThrough" title="Strikethrough" aria-label="Strikethrough"><i class="bi bi-type-strikethrough" aria-hidden="true"></i></button>
+    <button type="button" class="fsb-btn" data-fcmd="highlight" title="Highlight" aria-label="Highlight"><i class="bi bi-highlighter" aria-hidden="true"></i></button>
+    <button type="button" class="fsb-btn" data-fcmd="inlineCode" title="Inline Code" aria-label="Inline code"><i class="bi bi-code" aria-hidden="true"></i></button>
+    <button type="button" class="fsb-btn" data-fcmd="link" title="Link (Ctrl+K)" aria-label="Insert link"><i class="bi bi-link-45deg" aria-hidden="true"></i></button>
+    <button type="button" class="fsb-btn fsb-math" data-fcmd="toMath" title="Convert selection to Formula" aria-label="Convert to formula"><i class="bi bi-calculator" aria-hidden="true"></i> Formula</button>
+  </div>
+
+  <!-- SLASH COMMAND FLOATING MENU -->
+  <div class="slash-menu" id="slashMenu" role="listbox" aria-label="Insert block"></div>
+
+  <!-- UNIVERSAL MODAL -->
+  <div class="ed-modal-backdrop" id="scientificModal" role="dialog" aria-modal="true" aria-labelledby="sciModalTitle">
+    <div class="ed-modal-box">
+      <div class="ed-modal-head">
+        <span id="sciModalTitle">Insert Element</span>
+        <button type="button" class="ve-mini-btn" id="sciModalClose" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="formula-mode-row" id="formulaModeRow" style="display: none;">
+        <span class="fm-label">Placement:</span>
+        <div class="mode-switcher" role="radiogroup" aria-label="Formula placement">
+          <button type="button" class="ve-mini-btn active" id="btnFormulaDisplay" data-fmode="block">Display Equation ($$...$$)</button>
+          <button type="button" class="ve-mini-btn" id="btnFormulaInline" data-fmode="inline">Inline in Text ($...$)</button>
+        </div>
+      </div>
+
+      <div class="formula-builder" id="formulaBuilderWrap" style="display: none;">
+        <div class="fb-tabs" id="fbTabs" role="tablist" aria-label="Formula categories">
+          <button type="button" class="fb-tab active" data-cat="structures" role="tab" aria-selected="true">Structures</button>
+          <button type="button" class="fb-tab" data-cat="calculus" role="tab" aria-selected="false">Calculus &amp; Sums</button>
+          <button type="button" class="fb-tab" data-cat="greek" role="tab" aria-selected="false">Greek</button>
+          <button type="button" class="fb-tab" data-cat="quantum" role="tab" aria-selected="false">Quantum &amp; Matrix</button>
+          <button type="button" class="fb-tab" data-cat="operators" role="tab" aria-selected="false">Operators</button>
+          <button type="button" class="fb-tab" data-cat="presets" role="tab" aria-selected="false">Presets</button>
+        </div>
+        <div class="fb-palette" id="fbPalette"></div>
+      </div>
+
+      <div class="ed-modal-field" id="visualMathFieldWrap" style="display: none;">
+        <div class="vmf-head">
+          <label for="visualMathField">Visual Equation (Edit directly — type /, ^, _, sqrt, or click symbols)</label>
+          <button type="button" class="ve-mini-btn" id="btnToggleMathVkbd" title="Toggle Math Virtual Keyboard">
+            <i class="bi bi-keyboard" aria-hidden="true"></i> Keypad
+          </button>
+        </div>
+        <math-field id="visualMathField" class="visual-math-field" math-virtual-keyboard-policy="manual" aria-label="Visual equation editor"></math-field>
+      </div>
+
+      <div class="flowchart-builder" id="flowchartBuilderWrap" style="display: none;">
+        <p class="ed-modal-note" id="fcCustomNotice" style="display: none;"></p>
+        <div class="fc-top-row">
+          <label for="fcDirectionSelect">Direction:</label>
+          <select class="ve-lang-select" id="fcDirectionSelect">
+            <option value="LR">Left &rarr; Right</option>
+            <option value="TB">Top &rarr; Bottom</option>
+          </select>
+          <button type="button" class="ve-mini-btn" id="btnFcAddStep">+ Step</button>
+          <button type="button" class="ve-mini-btn" id="btnFcAddSubStep">+ Sub-step</button>
+          <div class="fc-tpl-btns" id="mermaidTemplatePalette"></div>
+        </div>
+        <div class="ed-modal-field" style="margin-bottom: 0;">
+          <label for="fcOutlineInput">Flowchart Outline (Use indented <code>-</code> bullets; <code>Tab</code> / <code>Shift+Tab</code> to indent)</label>
+          <textarea class="ed-modal-textarea" id="fcOutlineInput" spellcheck="false" style="min-height: 120px;" placeholder="- Start&#10;  - Step A&#10;    - Sub-step 1&#10;  - Step B"></textarea>
+        </div>
+      </div>
+
+      <div class="ed-modal-field" id="sciModalSelectWrap" style="display: none;">
+        <label for="sciModalSelect" id="sciModalSelectLabel">Type</label>
+        <select class="ed-modal-input" id="sciModalSelect"></select>
+      </div>
+
+      <div class="ed-modal-field" id="sciModalPrimaryInputWrap" style="display: none;">
+        <label for="sciModalPrimaryInput" id="sciModalPrimaryInputLabel">Title</label>
+        <input type="text" class="ed-modal-input" id="sciModalPrimaryInput" />
+      </div>
+
+      <div class="ed-modal-field" id="sciModalTextareaWrap">
+        <label for="sciModalTextarea" id="sciModalLabel">Content</label>
+        <textarea class="ed-modal-textarea" id="sciModalTextarea"></textarea>
+      </div>
+
+      <div class="ed-modal-field" id="sciModalExtraWrap" style="display: none;">
+        <label for="sciModalExtraInput" id="sciModalExtraLabel">Extra</label>
+        <input type="text" class="ed-modal-input" id="sciModalExtraInput" />
+      </div>
+
+      <p class="ed-modal-error" id="sciModalError" role="alert" style="display: none;"></p>
+      <p class="ed-modal-confirm-msg" id="sciModalConfirmMsg" style="display: none;"></p>
+
+      <div class="ed-modal-preview" id="sciModalPreview"></div>
+
+      <div class="ed-modal-foot">
+        <button type="button" class="ed-action-btn danger-ghost" id="sciModalDelete" style="display: none; margin-right: auto;">Delete</button>
+        <button type="button" class="ed-action-btn" id="sciModalCancel">Cancel</button>
+        <button type="button" class="ed-action-btn primary" id="sciModalSave">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HELP & KEYBOARD SHORTCUTS MODAL -->
+  <div class="ed-modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="ed-modal-box">
+      <div class="ed-modal-head">
+        <span id="helpModalTitle"><i class="bi bi-question-circle" aria-hidden="true"></i> HER Blog Studio Guide &amp; Shortcuts</span>
+        <button type="button" class="ve-mini-btn" id="helpModalClose" aria-label="Close help">&times;</button>
+      </div>
+
+      <div class="help-grid">
+        <div class="help-card">
+          <h3>JSON Blog Format</h3>
+          <p>Export or import <code>.json</code> files matching <code>blog_sample.json</code>, where metadata sits at top-level and the entire article body is stored as a single <code>"content"</code> string. Also supports <code>HERBlogStudio.toJSON()</code>.</p>
+        </div>
+        <div class="help-card">
+          <h3>Visual, Code &amp; Drag-and-Drop</h3>
+          <p>Use <strong>Visual</strong> mode with the <strong>Formula</strong> &amp; <strong>Flowchart</strong> builders, drag blocks by their <code>⋮⋮</code> handle to reorder, or switch to <strong>Markdown + Preview</strong> anytime.</p>
+        </div>
+      </div>
+
+      <div class="lib-section-title mt-3">Keyboard Shortcuts</div>
+      <ul class="help-shortcuts">
+        <li><kbd>Ctrl/Cmd + B</kbd> Bold</li>
+        <li><kbd>Ctrl/Cmd + I</kbd> Italic</li>
+        <li><kbd>Ctrl/Cmd + K</kbd> Insert Link</li>
+        <li><kbd>Ctrl/Cmd + F</kbd> Find &amp; Replace</li>
+        <li><kbd>Ctrl/Cmd + Z / Y</kbd> Undo / Redo</li>
+        <li><kbd>/</kbd> Block Menu (Visual)</li>
+        <li><kbd>Tab</kbd> Indent 2 spaces (Code)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PRE-PUBLISH WARNING & CONFIRMATION MODAL -->
+  <div class="ed-modal-backdrop" id="publishConfirmModal" role="dialog" aria-modal="true" aria-labelledby="publishConfirmTitle">
+    <div class="ed-modal-box">
+      <div class="ed-modal-head">
+        <span id="publishConfirmTitle"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i> Confirm Publish to HER Club</span>
+        <button type="button" class="ve-mini-btn" id="publishModalClose" aria-label="Close publish confirmation">&times;</button>
+      </div>
+
+      <div id="publishConfirmSummary" style="font-family:var(--mono);font-size:0.8rem;line-height:1.6;margin-bottom:0.9rem;"></div>
+
+      <div class="md-callout callout-warning" style="margin:0 0 1rem;">
+        <div class="md-callout-header">
+          <i class="bi bi-shield-exclamation" aria-hidden="true"></i>
+          <span>Before You Publish</span>
+        </div>
+        <div class="md-callout-body">
+          <p style="margin:0;font-size:0.78rem;">This will publish your article live to the HER Club portal. Please double-check your title, cover image, tags, and formatting before continuing.</p>
+        </div>
+      </div>
+
+      <div class="ed-modal-foot">
+        <button type="button" class="ed-action-btn" id="publishModalCancel">Cancel</button>
+        <button type="button" class="ed-action-btn primary" id="btnConfirmPublish">
+          <i class="bi bi-cloud-upload" aria-hidden="true"></i> Confirm &amp; Publish
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="ed-toast" id="editorToast" role="status" aria-live="polite"></div>
+
+  <!-- BOTTOM STATUS BAR -->
+  <div class="editor-footer-bar">
+    <span>HER CLUB &middot; SCIENTIFIC BLOG STUDIO &middot; DRAG <code>⋮⋮</code> TO REORDER &middot; TYPE <code>/</code> FOR BLOCKS</span>
+    <span id="wordCountStat">0 words &middot; 0 min read</span>
+  </div>
+</div>

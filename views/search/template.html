@@ -1,0 +1,98 @@
+<!-- View HTML Fragment: views/search/template.html -->
+<div class="search-page-wrap" aria-label="Search Blogs">
+  <header class="search-head-row">
+    <div class="search-head-left">
+      <span class="search-icon-box" aria-hidden="true"><i class="bi bi-search"></i></span>
+      <h1 class="search-main-heading">Search Blogs</h1>
+    </div>
+    <a href="/" data-route="/" class="search-back-btn">
+      <i class="bi bi-arrow-left" aria-hidden="true"></i> Home
+    </a>
+  </header>
+
+  <section class="search-panel" aria-label="Search controls">
+    <div class="search-panel-bar" aria-hidden="true"></div>
+    <div class="search-panel-body">
+      <form class="search-input-row" id="blogSearchForm" role="search">
+        <div class="search-input-box">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <input
+            type="search"
+            id="blogSearchInput"
+            class="search-query-input"
+            placeholder="Search blog titles, headings, content, tags, or authors..."
+            autocomplete="off"
+            aria-label="Search blogs"
+          />
+          <button type="button" id="blogSearchClear" class="search-clear-btn" aria-label="Clear search" hidden>&times;</button>
+        </div>
+        <button type="submit" class="search-submit-btn">Search</button>
+      </form>
+
+      <div class="search-options-row">
+        <div class="search-scopes" role="group" aria-label="Search in">
+          <span class="search-scope-label">Search in:</span>
+          <button type="button" class="search-scope-btn active" data-scope="all">All</button>
+          <button type="button" class="search-scope-btn" data-scope="title">Title</button>
+          <button type="button" class="search-scope-btn" data-scope="headings">Headings</button>
+          <button type="button" class="search-scope-btn" data-scope="content">Content</button>
+          <button type="button" class="search-scope-btn" data-scope="tags">Tags</button>
+          <button type="button" class="search-scope-btn" data-scope="author">Author</button>
+        </div>
+
+        <select id="blogSearchSort" class="search-sort-select" aria-label="Sort search results">
+          <option value="relevance">Sort: Relevance</option>
+          <option value="newest">Sort: Newest</option>
+          <option value="oldest">Sort: Oldest</option>
+          <option value="title-asc">Sort: Title A–Z</option>
+          <option value="title-desc">Sort: Title Z–A</option>
+        </select>
+      </div>
+
+      <div class="search-filters-row" aria-label="Additional filters">
+        <div class="search-filter-group">
+          <label for="blogFilterAuthor" class="search-scope-label">Author</label>
+          <select id="blogFilterAuthor" class="search-filter-select">
+            <option value="">All Authors</option>
+          </select>
+        </div>
+
+        <div class="search-filter-group">
+          <label for="blogFilterDate" class="search-scope-label">Date</label>
+          <select id="blogFilterDate" class="search-filter-select">
+            <option value="all">Any Time</option>
+            <option value="7">Last 7 Days</option>
+            <option value="30">Last 30 Days</option>
+            <option value="90">Last 90 Days</option>
+            <option value="365">Last Year</option>
+          </select>
+        </div>
+
+        <div class="search-filter-group is-tags">
+          <label for="blogFilterTagInput" class="search-scope-label">Filter by Tags</label>
+          <div class="search-tag-input-wrap">
+            <i class="bi bi-tags" aria-hidden="true"></i>
+            <input
+              type="text"
+              id="blogFilterTagInput"
+              class="search-tag-input"
+              placeholder="Search &amp; select tags..."
+              autocomplete="off"
+            />
+          </div>
+          <div id="blogFilterTagDropdown" class="search-tag-dropdown" role="listbox"></div>
+          <div id="blogActiveFilterTags" class="search-active-tags"></div>
+        </div>
+
+        <button type="button" id="blogResetFilters" class="search-reset-btn" hidden>Clear Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="search-status-row">
+    <span id="searchStatusText">Loading articles&hellip;</span>
+    <span id="searchIndexStat"></span>
+  </div>
+
+  <section class="search-results-list" id="searchResultsList" aria-live="polite"></section>
+</div>

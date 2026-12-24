@@ -1,0 +1,464 @@
+/* ==========================================================================
+   HER Club · Member Login & Onboarding Styles (styles/login.css)
+   Matches Edit Profile fields + dynamic portfolio links editor cleanly.
+   ========================================================================== */
+.login-main {
+  min-height: calc(100vh - 64px);
+  display: grid;
+  place-items: center;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+.login-shell {
+  width: 100%;
+  max-width: 640px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  box-shadow: 8px 8px 0 var(--line);
+  overflow: visible;
+}
+
+.login-top-bar {
+  height: 5px;
+  width: 100%;
+  background: var(--g-bar);
+}
+
+.login-body {
+  padding: 2rem;
+}
+
+.login-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 0.65rem;
+}
+
+.login-title {
+  font-family: var(--mono);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5rem;
+  color: var(--ink);
+}
+
+.login-sub {
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0 0 1.5rem;
+}
+
+.google-step-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.google-oauth-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.google-oauth-btn:hover {
+  background: var(--tint);
+  transform: translateY(-1px);
+}
+
+.google-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--tint);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--ink);
+  margin-bottom: 1.15rem;
+  flex-wrap: wrap;
+}
+
+.google-switch-btn {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  min-width: 0;
+}
+
+.form-field.full {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 0.62rem 0.75rem;
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.84rem;
+  border-radius: 0;
+  outline: none;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  box-shadow: 3px 3px 0 var(--line);
+}
+
+.form-field input:disabled {
+  background: var(--tint);
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: 0.88;
+  border-style: dashed;
+}
+
+.form-hint {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.login-portfolio-panel {
+  border: 1.5px dashed var(--line);
+  background: var(--tint);
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.portfolio-editor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.portfolio-editor-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.45rem 0.65rem;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+}
+
+.portfolio-editor-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.mini-remove-btn,
+.mini-add-btn {
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.32rem 0.65rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.mini-remove-btn:hover {
+  background: #b3182f;
+  color: #ffffff;
+  border-color: #b3182f;
+}
+
+.mini-add-btn:hover {
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+}
+
+.form-error {
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.8rem;
+  border: 1.5px solid #ba2538;
+  background: rgba(186, 37, 56, 0.08);
+  color: #ba2538;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  display: none;
+}
+
+.form-error.is-visible {
+  display: block;
+}
+
+.submit-btn {
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 0.85rem 1.2rem;
+  border: 1.5px solid var(--line);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--mono);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.submit-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.session-card {
+  display: none;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.session-card.is-visible {
+  display: flex;
+}
+
+.session-meta {
+  padding: 1rem;
+  border: 1.5px solid var(--line);
+  background: var(--tint);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.session-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.session-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 0.8rem;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.session-link-btn:hover {
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* Simulated Google Account Chooser Popup */
+.google-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(13, 13, 15, 0.55);
+  backdrop-filter: blur(2px);
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.google-modal-backdrop.open {
+  display: flex;
+}
+
+.google-chooser-card {
+  width: 100%;
+  max-width: 410px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.google-chooser-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1.5px solid var(--subtle-line);
+}
+
+.google-chooser-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.google-chooser-close {
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-weight: 700;
+}
+
+.google-account-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.google-account-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.google-account-option:hover {
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+}
+
+.google-account-avatar {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  background: var(--g-h);
+  color: #ffffff;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+}
+
+.google-account-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.google-account-name {
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.google-account-email {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  opacity: 0.8;
+}
+
+@media (max-width: 575.98px) {
+  .login-main {
+    padding: 1.25rem 0.75rem 3rem;
+  }
+  .login-shell {
+    box-shadow: 4px 4px 0 var(--line);
+  }
+  .login-body {
+    padding: 1.25rem;
+  }
+  .login-title {
+    font-size: 1.35rem;
+  }
+  .form-grid,
+  .session-links,
+  .link-add-row {
+    grid-template-columns: 1fr;
+  }
+  .form-actions {
+    flex-direction: column;
+  }
+  .form-actions > * {
+    width: 100%;
+    justify-content: center;
+  }
+}

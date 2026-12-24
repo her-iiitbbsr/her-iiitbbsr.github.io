@@ -1,0 +1,215 @@
+<!-- View HTML Fragment: views/profile/template.html -->
+<div class="profile-page-wrapper" aria-label="Student Profile">
+  <!-- Top Hero Banner: Identity, Bio & Owner Actions -->
+  <section class="profile-hero-banner" aria-label="Student Identity">
+    <div class="profile-hero-glow" aria-hidden="true"></div>
+
+    <div class="hero-main-content">
+      <div class="hero-left">
+        <div class="profile-avatar"><span id="viewAvatar">HC</span></div>
+        <div class="hero-identity">
+          <div class="identity-name-row">
+            <h1 class="profile-full-name" id="viewName"></h1>
+            <span class="student-id-badge" id="viewId"></span>
+          </div>
+          <span class="designation-badge" id="viewDesignation"></span>
+          <p class="profile-bio" id="viewBio"></p>
+        </div>
+      </div>
+
+      <div class="hero-side-column" id="heroSideActions">
+        <div class="hero-actions" id="heroOwnerActions">
+          <a href="/blog-editor" data-route="/blog-editor" class="btn-grad" style="--g:var(--g-r); text-decoration:none;">
+            <i class="bi bi-pencil-square" aria-hidden="true"></i> Write New Blog
+          </a>
+          <button type="button" class="btn-line" id="btnEditProfile">
+            <i class="bi bi-sliders" aria-hidden="true"></i> Edit Profile
+          </button>
+          <button type="button" class="btn-line btn-logout-danger" id="btnProfileLogout">
+            <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Two-Column Grid (Mobile: Right details column orders first above Published Blogs) -->
+  <div class="profile-columns">
+    <!-- Left Column: Published Blogs -->
+    <div class="profile-col-left">
+      <section class="profile-section-block" aria-label="Published Blog Articles" style="--box-glow: radial-gradient(640px circle at 10% 15%, rgba(74, 163, 184, 0.11), rgba(248, 87, 208, 0.08) 45%, transparent 74%);">
+        <div class="section-head-row">
+          <span class="profile-section-label">
+            <span class="section-icon-box" style="--sec-g:var(--g-h)"><i class="bi bi-journal-text" aria-hidden="true"></i></span>
+            <span>Published Blogs</span>
+          </span>
+        </div>
+        <div class="blog-list-col" id="viewArticles"></div>
+      </section>
+    </div>
+
+    <!-- Right Column: Student Details, Contact, Links & Research Tags -->
+    <div class="profile-col-right">
+      <section class="profile-section-block" aria-label="Contact and Links" style="--box-glow: radial-gradient(640px circle at 10% 15%, rgba(74, 163, 184, 0.12), rgba(249, 210, 122, 0.08) 45%, transparent 74%);">
+        <div class="section-head-row">
+          <span class="profile-section-label">
+            <span class="section-icon-box" style="--sec-g:var(--g-e)"><i class="bi bi-person-vcard" aria-hidden="true"></i></span>
+            <span>Contact &amp; Links</span>
+          </span>
+        </div>
+        <div class="overview-meta-stack">
+          <div class="academic-cell" style="--cell-g:var(--g-h); --cell-glow: radial-gradient(280px circle at 15% 15%, rgba(74, 163, 184, 0.13), transparent 72%);">
+            <div class="academic-cell-head">
+              <span class="academic-label">Email Address</span>
+              <span class="academic-icon-mini"><i class="bi bi-envelope" aria-hidden="true"></i></span>
+            </div>
+            <span class="academic-val" id="viewEmail"></span>
+          </div>
+
+          <div class="academic-cell" style="--cell-g:var(--g-e); --cell-glow: radial-gradient(280px circle at 15% 15%, rgba(179, 24, 47, 0.11), transparent 72%);">
+            <div class="academic-cell-head">
+              <span class="academic-label">Branch</span>
+              <span class="academic-icon-mini"><i class="bi bi-cpu" aria-hidden="true"></i></span>
+            </div>
+            <span class="academic-val" id="viewBranch"></span>
+          </div>
+
+          <div class="academic-cell" style="--cell-g:var(--g-r); --cell-glow: radial-gradient(280px circle at 15% 15%, rgba(248, 87, 208, 0.12), transparent 72%);">
+            <div class="academic-cell-head">
+              <span class="academic-label">Batch</span>
+              <span class="academic-icon-mini"><i class="bi bi-calendar3" aria-hidden="true"></i></span>
+            </div>
+            <span class="academic-val" id="viewBatch"></span>
+          </div>
+
+          <div class="academic-cell" style="--cell-g:var(--g-h); --cell-glow: radial-gradient(280px circle at 15% 15%, rgba(107, 63, 192, 0.12), transparent 72%);">
+            <div class="academic-cell-head">
+              <span class="academic-label">Profile Links</span>
+              <span class="academic-icon-mini"><i class="bi bi-link-45deg" aria-hidden="true"></i></span>
+            </div>
+            <div class="portfolio-links-list" id="viewPortfolioLinks"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="profile-section-block" aria-label="Research and Focus Tags" style="--box-glow: radial-gradient(640px circle at 10% 15%, rgba(248, 87, 208, 0.11), rgba(107, 63, 192, 0.08) 45%, transparent 74%);">
+        <div class="section-head-row">
+          <span class="profile-section-label">
+            <span class="section-icon-box" style="--sec-g:var(--g-r)"><i class="bi bi-hash" aria-hidden="true"></i></span>
+            <span>Research &amp; Focus Tags</span>
+          </span>
+        </div>
+        <div class="profile-tags" id="viewTags"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Profile Modal -->
+<div class="profile-modal-backdrop" id="editModalBackdrop"></div>
+
+<div class="profile-architectural-modal" id="editProfileModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+  <div class="modal-header">
+    <div class="modal-title-group">
+      <span class="modal-title" id="editModalTitle">
+        <span class="section-icon-box" style="--sec-g:var(--g-e)"><i class="bi bi-sliders" aria-hidden="true"></i></span>
+        <span>Edit Student Profile</span>
+      </span>
+      <span class="modal-subtitle">Update your identity, bio, tags, and portfolio links</span>
+    </div>
+    <button type="button" class="modal-close-btn" id="btnCloseEditModal" aria-label="Close Edit Modal">✕</button>
+  </div>
+
+  <form class="modal-body" id="editProfileForm">
+    <div class="modal-section">
+      <div class="modal-section-heading">
+        <span class="section-icon-box" style="--sec-g:var(--g-h)"><i class="bi bi-person-badge" aria-hidden="true"></i></span>
+        <span>Identity &amp; Contact Info</span>
+      </div>
+
+      <div class="form-row-2">
+        <div class="field-group">
+          <label for="inputName">Full Name</label>
+          <input type="text" id="inputName" required />
+        </div>
+        <div class="field-group">
+          <label for="inputId">Student ID</label>
+          <input type="text" id="inputId" required />
+          <span class="field-hint" id="editStudentIdHint">Auto-extracted from @iiit-bh.ac.in mail</span>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="field-group">
+          <label for="inputEmail">Email Address</label>
+          <input type="email" id="inputEmail" required disabled />
+          <span class="field-hint">Linked from Google Sign-In</span>
+        </div>
+        <div class="field-group">
+          <label>Verticals</label>
+          <div id="editVerticalPicker"></div>
+          <span class="field-hint">Choose 1 or more HER Club verticals</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-heading">
+        <span class="section-icon-box" style="--sec-g:var(--g-r)"><i class="bi bi-journal-code" aria-hidden="true"></i></span>
+        <span>Bio, Portfolio &amp; Tags</span>
+      </div>
+
+      <div class="field-group">
+        <label for="inputDesc">Bio</label>
+        <textarea id="inputDesc" rows="4" placeholder="Write about yourself, your research interests, or collaborations..." required></textarea>
+      </div>
+
+      <div class="field-group">
+        <label>Research &amp; Focus Tags</label>
+        <div id="editTagPicker"></div>
+        <span class="field-hint">Search existing tags or type a custom tag and press Enter</span>
+      </div>
+
+      <div class="field-group" style="margin-top:0.5rem;">
+        <label>Portfolio Links</label>
+        <div class="portfolio-editor-list" id="modalPortfolioList"></div>
+
+        <div class="add-panel" style="margin-top:0.25rem;">
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="newPortLabelSelect">Link Name</label>
+              <select id="newPortLabelSelect" aria-label="Choose portfolio link name">
+                <option value="GitHub">GitHub</option>
+                <option value="LinkedIn">LinkedIn</option>
+                <option value="Google Scholar">Google Scholar</option>
+                <option value="ORCID">ORCID</option>
+                <option value="Portfolio">Portfolio</option>
+                <option value="Codeforces">Codeforces</option>
+                <option value="LeetCode">LeetCode</option>
+                <option value="X / Twitter">X / Twitter</option>
+                <option value="__custom__">Custom...</option>
+              </select>
+              <input type="text" id="newPortLabelCustom" placeholder="Enter custom link name" style="display:none;margin-top:0.4rem;" />
+            </div>
+            <div class="field-group">
+              <label for="newPortUrl">URL</label>
+              <input type="url" id="newPortUrl" placeholder="https://..." />
+            </div>
+          </div>
+          <div>
+            <button type="button" class="btn-line" style="padding:0.55rem 0.95rem;" id="btnAddPortLink">
+              <i class="bi bi-plus-lg" aria-hidden="true"></i> Add Link
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <div class="modal-footer">
+    <button type="button" class="btn-line" id="btnCancelEditModal">Cancel</button>
+    <button type="submit" form="editProfileForm" class="btn-grad" style="--g:var(--g-h)">
+      <i class="bi bi-check2" aria-hidden="true"></i> Save Profile
+    </button>
+  </div>
+</div>

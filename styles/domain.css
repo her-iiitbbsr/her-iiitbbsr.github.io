@@ -1,0 +1,420 @@
+/* ==========================================================================
+   HER Club · Research Domain Detail Styles (styles/domain.css)
+   ========================================================================== */
+.domain-page-main {
+  --g-domain: var(--g-h);
+  padding: 36px 0 64px;
+  position: relative;
+  z-index: 10;
+}
+
+.domain-split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.domain-primary-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
+  min-width: 0;
+}
+
+.domain-hero-panel {
+  background: transparent;
+  border: none;
+  padding: 0;
+  position: relative;
+}
+
+.domain-banner {
+  position: relative;
+  height: 210px;
+  border: 1.5px solid var(--line);
+  background: #0a0a0a;
+  margin-bottom: 1.4rem;
+  overflow: hidden;
+}
+
+.domain-banner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.domain-head-row {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-bottom: 1.15rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1.5px solid var(--subtle-line);
+}
+
+.domain-title-icon {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--g-domain);
+  color: #ffffff;
+  border: 2px solid var(--line);
+  font-size: 1.75rem;
+}
+
+.domain-title-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.domain-kicker {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.domain-main-title {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 2rem;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.domain-overview-text {
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.72;
+  margin: 0;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.domain-overview-text ul,
+.domain-overview-text ol {
+  text-align: left;
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.arch-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.65rem;
+  margin-bottom: 1.3rem;
+  border-bottom: 2px solid var(--line);
+}
+
+.arch-sec-title {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 1.12rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.arch-sec-count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.62rem;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+}
+
+.faculty-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1.25rem;
+}
+
+.faculty-card {
+  border: 2px solid var(--line);
+  border-left: 5px solid transparent;
+  border-image: var(--g-domain) 1;
+  background: var(--surface);
+  padding: 1.15rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: background-color 0.2s ease;
+}
+
+.faculty-card:hover {
+  background: var(--tint);
+}
+
+.faculty-role {
+  font-family: var(--mono);
+  font-size: 0.71rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  display: block;
+  margin-top: 0.15rem;
+}
+
+.faculty-bio {
+  font-size: 0.83rem;
+  line-height: 1.58;
+  color: var(--muted);
+  margin: 0;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--subtle-line);
+}
+
+.member-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 1.25rem;
+}
+
+.member-card {
+  border: 2px solid var(--line);
+  border-top: 5px solid transparent;
+  border-image: var(--g-domain) 1;
+  background: var(--surface);
+  padding: 1.05rem 1.1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  transition: background-color 0.2s ease;
+}
+
+.member-card:hover {
+  background: var(--tint);
+}
+
+.member-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.member-id-group {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.member-monogram {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: var(--g-domain);
+  color: #ffffff;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  border: 1.5px solid var(--line);
+  flex: none;
+}
+
+.member-name {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 0.96rem;
+  text-transform: uppercase;
+  line-height: 1.25;
+  margin: 0 0 0.2rem;
+}
+
+.member-batch {
+  display: inline-block;
+  padding: 0.12rem 0.52rem;
+  border: 1px solid var(--line);
+  background: var(--tint);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.member-profile-btn {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.82rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.member-profile-btn:hover {
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+}
+
+.member-profile-btn i {
+  transition: transform 0.2s ease;
+}
+
+.member-profile-btn:hover i {
+  transform: translate(1.5px, -1.5px);
+}
+
+.member-focus {
+  font-size: 0.82rem;
+  color: var(--muted);
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--subtle-line);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.pill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;
+}
+
+.pill-tags span {
+  background: var(--tag-bg);
+  color: var(--tag-fg);
+  border-radius: 99px;
+  padding: 0.2rem 0.72rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.blog-aside {
+  border: none;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+@media (max-width: 991.98px) {
+  .domain-page-main {
+    padding: 28px 0 56px;
+  }
+  .domain-split-grid {
+    grid-template-columns: 1fr;
+  }
+  .domain-main-title {
+    font-size: 1.65rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .domain-banner {
+    height: 185px;
+  }
+  .domain-main-title {
+    font-size: 1.45rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .domain-page-main {
+    padding: 22px 0 44px;
+  }
+  .domain-title-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 1.35rem;
+  }
+  .domain-main-title {
+    font-size: 1.28rem;
+  }
+  .arch-sec-head {
+    margin-bottom: 0.85rem;
+  }
+  .arch-sec-title {
+    font-size: 0.95rem;
+  }
+  .faculty-grid {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+  .faculty-card {
+    padding: 0.9rem 0.95rem;
+  }
+  .member-grid {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .member-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+    padding: 0.5rem 0.65rem;
+    border: 1.5px solid var(--line);
+    border-left: 4px solid transparent;
+    border-image: var(--g-domain) 1;
+  }
+  .member-card-top {
+    align-items: center;
+    min-width: 0;
+    flex: 1;
+  }
+  .member-id-group {
+    gap: 0.45rem;
+    min-width: 0;
+  }
+  .member-card .member-id-group > div {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+  .member-card .member-monogram {
+    width: 26px;
+    height: 26px;
+    font-size: 0.68rem;
+  }
+  .member-card .member-name {
+    font-size: 0.78rem;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .member-batch {
+    font-size: 0.58rem;
+    padding: 0.08rem 0.35rem;
+    white-space: nowrap;
+    flex: none;
+  }
+  .member-focus,
+  .member-card .pill-tags {
+    display: none;
+  }
+  .member-profile-btn {
+    width: 24px;
+    height: 24px;
+    font-size: 0.75rem;
+  }
+}

@@ -1,0 +1,57 @@
+<!-- View HTML Fragment: views/blog/template.html -->
+<div class="blog-page-shell" id="blogPageShell" style="--g-domain: var(--g-h);">
+  <!-- TOP FULL-WIDTH BANNER -->
+  <header class="blog-hero-banner">
+    <img src="" alt="Blog Banner" class="blog-hero-bg" id="blogHeroBg" style="display: none;" />
+    <div class="blog-hero-tint" aria-hidden="true"></div>
+
+    <div class="blog-hero-content">
+      <h1 class="blog-hero-title" id="blogHeroTitle">LOADING ARTICLE...</h1>
+      <div class="blog-hero-meta" id="blogHeroMeta"></div>
+      <div class="blog-hero-tags" id="blogHeroTags"></div>
+      <div id="blogAuthorActions" style="display:none;margin-top:1rem;gap:0.6rem;flex-wrap:wrap;justify-content:center;">
+        <button type="button" id="btnEditOwnBlog" class="btn-line" style="background:rgba(0,0,0,0.55);color:#fff;border-color:#fff;padding:0.35rem 0.85rem;font-size:0.75rem;">
+          <i class="bi bi-pencil-square me-1" aria-hidden="true"></i> Edit Article
+        </button>
+        <button type="button" id="btnDeleteOwnBlog" class="btn-line" style="background:rgba(179,24,47,0.85);color:#fff;border-color:#fff;padding:0.35rem 0.85rem;font-size:0.75rem;">
+          <i class="bi bi-trash me-1" aria-hidden="true"></i> Delete Article
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN TWO-COLUMN CONTENT AREA -->
+  <div class="blog-page-main">
+    <div class="container-xxl">
+      <!-- Shown if JSON cannot be fetched or user opens a custom local file -->
+      <div id="blogLoadStatus" class="md-callout callout-warning" role="alert" style="display: none; margin-bottom: 1.5rem;">
+        <div class="md-callout-header">
+          <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+          <span>JSON Source Notice</span>
+        </div>
+        <div class="md-callout-body">
+          <p id="blogLoadStatusMsg"></p>
+          <input type="file" id="blogJsonFileInput" accept=".json,application/json" hidden />
+          <button type="button" class="md-copy-btn" id="btnBlogPickJson" style="color: var(--ink); border-color: var(--line); padding: 0.35rem 0.75rem;">
+            <i class="bi bi-folder2-open" aria-hidden="true"></i> Open Blog .json File
+          </button>
+        </div>
+      </div>
+
+      <div class="blog-split-grid">
+        <!-- LEFT COLUMN: Rendered Scientific Markdown Blog Content -->
+        <article class="markdown-article-col">
+          <div class="markdown-body" id="markdownRenderTarget"></div>
+        </article>
+
+        <!-- RIGHT COLUMN: Recent Blog Articles -->
+        <aside class="blog-aside" aria-label="Recent blog articles">
+          <div class="arch-sec-head">
+            <h2 class="arch-sec-title"><i class="bi bi-journal-code" aria-hidden="true"></i> Recent Blog Articles</h2>
+          </div>
+          <div class="blog-list-col blog-feed-container" id="blogRecentList" data-auto-load="false" data-limit="5" data-pagination="true"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>

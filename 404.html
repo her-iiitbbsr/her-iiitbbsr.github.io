@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redirecting · HER Club</title>
+  <script>
+    /* GitHub Pages / static host deep-link fallback (Daniela Baron · A Vanilla Routing Experiment) */
+    (function () {
+      var l = window.location;
+      if (l.protocol === 'file:') return;
+
+      var knownRoots = [
+        'assets', 'images', 'components', 'data', 'js', 'lib', 'styles', 'tests', 'views',
+        'domains', 'channels', 'profiles', 'other_pages',
+        'login', 'matchmaking', 'resources', 'blog', 'blogs', 'editor', 'blog-editor', 'profile',
+        'higher-studies', 'entrepreneurship', 'research-and-dev',
+        'quantum', 'ai-vision', 'remote-sensing', 'hardware-security', 'nanoelectronics-vlsi', 'spintronics', 'robotics'
+      ];
+
+      var segs = l.pathname.split('/').filter(Boolean);
+      var firstKnown = -1;
+      for (var i = 0; i < segs.length; i++) {
+        if (knownRoots.indexOf(segs[i].toLowerCase()) !== -1) {
+          firstKnown = i;
+          break;
+        }
+      }
+
+      var basePath = '/';
+      if (firstKnown > 0) {
+        basePath = '/' + segs.slice(0, firstKnown).join('/') + '/';
+      } else if (firstKnown === -1 && /\.github\.io$/i.test(l.hostname) && segs.length > 0) {
+        basePath = '/' + segs[0] + '/';
+      }
+
+      // Normalize any legacy bookmarked URLs (e.g. domains/domain.html?d=quantum) into clean paths before storing
+      var rel = l.pathname.indexOf(basePath) === 0 ? l.pathname.slice(basePath.length) : l.pathname.replace(/^\/+/, '');
+      var lowerRel = rel.replace(/\/+$/, '').toLowerCase();
+      var sp = new URLSearchParams(l.search);
+      var cleanTarget = l.pathname;
+
+      var domainMap = {
+        quantum: 'quantum',
+        ai_vision: 'ai-vision',
+        'ai-vision': 'ai-vision',
+        remote_sensing: 'remote-sensing',
+        'remote-sensing': 'remote-sensing',
+        hardware_security: 'hardware-security',
+        'hardware-security': 'hardware-security',
+        nanoelectronics_vlsi: 'nanoelectronics-vlsi',
+        'nanoelectronics-vlsi': 'nanoelectronics-vlsi',
+        spintronics: 'spintronics',
+        robotics: 'robotics'
+      };
+
+      if (lowerRel === 'domains/domain.html' || lowerRel === 'domains/domain') {
+        var dParam = (sp.get('d') || sp.get('domain') || 'quantum').toLowerCase();
+        cleanTarget = basePath + (domainMap[dParam] || 'quantum');
+      } else if (lowerRel.indexOf('domains/') === 0) {
+        var dm = lowerRel.replace(/^domains\//, '').replace(/\.html$/, '');
+        if (domainMap[dm]) cleanTarget = basePath + domainMap[dm];
+      } else if (lowerRel === 'channels/higher_studies.html') {
+        cleanTarget = basePath + 'higher-studies';
+      } else if (lowerRel === 'channels/entrepreneurship.html') {
+        cleanTarget = basePath + 'entrepreneurship';
+      } else if (lowerRel === 'channels/research_and_dev.html') {
+        cleanTarget = basePath + 'research-and-dev';
+      } else if (lowerRel === 'other_pages/matchmaking/matchmaking.html') {
+        cleanTarget = basePath + 'matchmaking';
+      } else if (lowerRel === 'other_pages/resource_page/resources.html') {
+        cleanTarget = basePath + 'resources';
+      } else if (lowerRel === 'other_pages/blog_editor/editor.html' || lowerRel === 'editor') {
+        cleanTarget = basePath + 'blog-editor';
+      } else if (lowerRel === 'other_pages/blog/blog.html' || lowerRel === 'blogs') {
+        var bId = sp.get('id');
+        cleanTarget = basePath + (bId ? 'blog/' + encodeURIComponent(bId) : 'blog');
+      } else if (lowerRel === 'profiles/student_profile.html') {
+        var pId = sp.get('id') || sp.get('student_id');
+        cleanTarget = basePath + (pId ? 'profile/' + encodeURIComponent(pId) : 'profile');
+      } else if (lowerRel === 'login.html') {
+        cleanTarget = basePath + 'login';
+      }
+
+      try {
+        sessionStorage.setItem('redirect', cleanTarget + (l.hash || ''));
+      } catch (_) {}
+
+      l.replace(l.origin + basePath + 'index.html');
+    })();
+  </script>
+</head>
+<body>
+  <noscript>
+    <p>Redirecting to <a href="./index.html">HER Club Home</a>...</p>
+  </noscript>
+</body>
+</html>
