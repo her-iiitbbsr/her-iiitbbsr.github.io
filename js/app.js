@@ -9,7 +9,7 @@ import Router from '../components/router.js';
 export const ROUTES = {
   '/': {
     view: 'home',
-    title: 'HER Club · IIIT Bhubaneswar — Higher Studies, Entrepreneurship, Research',
+    title: 'HER Club IIIT Bhubaneswar',
     navKey: 'home'
   },
   '/about': {
