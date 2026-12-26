@@ -205,6 +205,7 @@
         name: String(userData.name || 'HER Club Member').trim(),
         email: String(userData.email || '').trim(),
         student_id: String(userData.student_id || '').trim().toUpperCase(),
+        branch: String(userData.branch || '').trim(),
         channel: String(userData.channel || '').trim(),
         vertical: String(userData.vertical || '').trim(),
         verticals,

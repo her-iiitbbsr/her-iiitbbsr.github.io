@@ -28,16 +28,48 @@ function getInitials(fullName) {
     .join('') || 'HC';
 }
 
+const BRANCH_CODE_MAP = {
+  1: 'Computer Science & Engg.',
+  2: 'Electronics & Telecomm. Engg.',
+  3: 'Electrical & Electronics Engg.',
+  4: 'Information Technology',
+  5: 'Computer Engg.',
+  CSE: 'Computer Science & Engg.',
+  ETC: 'Electronics & Telecomm. Engg.',
+  EEE: 'Electrical & Electronics Engg.',
+  IT: 'Information Technology',
+  CE: 'Computer Engg.'
+};
+
+const BRANCH_SHORT_MAP = {
+  1: 'CSE',
+  2: 'ETC',
+  3: 'EEE',
+  4: 'IT',
+  5: 'CE',
+  'COMPUTER SCIENCE & ENGG.': 'CSE',
+  'ELECTRONICS & TELECOMM. ENGG.': 'ETC',
+  'ELECTRICAL & ELECTRONICS ENGG.': 'EEE',
+  'INFORMATION TECHNOLOGY': 'IT',
+  'COMPUTER ENGG.': 'CE'
+};
+
+function toBranchCode(raw) {
+  const clean = String(raw || '').trim().toUpperCase();
+  if (!clean) return '';
+  if (['CSE', 'ETC', 'EEE', 'IT', 'CE'].includes(clean)) return clean;
+  return BRANCH_SHORT_MAP[clean] || '';
+}
+
+function normalizeBranchName(raw) {
+  const clean = String(raw || '').trim();
+  if (!clean) return '';
+  return BRANCH_CODE_MAP[clean.toUpperCase()] || clean;
+}
+
 function parseStudentID(studentId) {
   if (!studentId) return null;
   const courseMap = { B: 'B.Tech' };
-  const branchMap = {
-    1: 'Computer Science & Engg.',
-    2: 'Electronics & Telecomm. Engg.',
-    3: 'Electrical & Electronics Engg.',
-    4: 'Information Technology',
-    5: 'Computer Engg.'
-  };
   const match = String(studentId).trim().toUpperCase().match(/^([a-zA-Z])(\d)(\d{2})(\d{3})$/);
   if (!match) return null;
   const [, courseCode, branchCode, batchYr, rollNo] = match;
@@ -45,7 +77,7 @@ function parseStudentID(studentId) {
   const endYear = startYear + 4;
   return {
     course: courseMap[courseCode] || courseCode,
-    branch: branchMap[branchCode] || branchCode,
+    branch: BRANCH_CODE_MAP[branchCode] || branchCode,
     batch: `Batch of ${endYear} (${startYear}–${endYear})`,
     rollNo
   };
@@ -119,7 +151,7 @@ export default class ProfileView {
     if (this.$('#viewEmail')) this.$('#viewEmail').textContent = p.email || 'Not provided';
 
     const parsed = parseStudentID(p.student_id);
-    if (this.$('#viewBranch')) this.$('#viewBranch').textContent = parsed ? parsed.branch : 'Invalid ID Format';
+    if (this.$('#viewBranch')) this.$('#viewBranch').textContent = normalizeBranchName(p.branch) || (parsed ? parsed.branch : 'Invalid ID Format');
     if (this.$('#viewBatch')) this.$('#viewBatch').textContent = parsed ? parsed.batch : 'Invalid ID Format';
 
     const portfolioEl = this.$('#viewPortfolioLinks');
@@ -193,6 +225,12 @@ export default class ProfileView {
     if (inputEmail) {
       inputEmail.value = this._profileState.email || '';
       inputEmail.disabled = true;
+    }
+    const inputBranch = this.$('#inputBranch');
+    if (inputBranch) {
+      const parsedCode = toBranchCode(parseStudentID(this._profileState.student_id)?.branch);
+      const resolvedCode = toBranchCode(this._profileState.branch) || parsedCode;
+      if (resolvedCode) inputBranch.value = resolvedCode;
     }
     if (inputId) {
       if (rollMatch) {
@@ -513,6 +551,7 @@ export default class ProfileView {
       const nextName = String(this.$('#inputName')?.value || '').trim();
       const nextStudentId = String(this.$('#inputId')?.value || '').trim().toUpperCase();
       const nextEmail = String(this.$('#inputEmail')?.value || '').trim();
+      const nextBranch = String(this.$('#inputBranch')?.value || '').trim();
       const nextVerticals = this._verticalPicker ? this._verticalPicker.getVerticals() : [];
       const nextDesc = String(this.$('#inputDesc')?.value || '').trim();
       const nextTags = this._tagPicker ? this._tagPicker.getTags() : [];
@@ -534,6 +573,7 @@ export default class ProfileView {
         try {
           backendUpdated = await window.HERApi.updateMe({
             name: nextName || undefined,
+            branch: nextBranch || null,
             desc: nextDesc || null,
             verticals: nextVerticals.length ? nextVerticals : null,
             tags: nextTags.length ? nextTags : null,
@@ -557,6 +597,7 @@ export default class ProfileView {
       this._profileState.name = backendUpdated?.name ?? nextName;
       this._profileState.student_id = backendUpdated?.student_id ?? nextStudentId;
       this._profileState.email = backendUpdated?.email ?? nextEmail;
+      this._profileState.branch = backendUpdated?.branch ?? nextBranch;
       this._profileState.verticals = Array.isArray(backendUpdated?.verticals) ? backendUpdated.verticals : nextVerticals;
       this._profileState.desc = backendUpdated?.desc ?? nextDesc;
       this._profileState.tags = Array.isArray(backendUpdated?.tags) ? backendUpdated.tags : nextTags;

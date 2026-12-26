@@ -79,7 +79,32 @@ export default class LoginView {
     const inputStudentId = this.$('#inputStudentId');
     const studentIdHint = this.$('#studentIdHint');
     const inputEmail = this.$('#inputEmail');
+    const inputBranch = this.$('#inputBranch');
     const inputDesc = this.$('#inputDesc');
+
+    const BRANCH_CODE_MAP = {
+      1: 'CSE',
+      2: 'ETC',
+      3: 'EEE',
+      4: 'IT',
+      5: 'CE',
+      CSE: 'CSE',
+      ETC: 'ETC',
+      EEE: 'EEE',
+      IT: 'IT',
+      CE: 'CE',
+      'COMPUTER SCIENCE & ENGG.': 'CSE',
+      'ELECTRONICS & TELECOMM. ENGG.': 'ETC',
+      'ELECTRICAL & ELECTRONICS ENGG.': 'EEE',
+      'INFORMATION TECHNOLOGY': 'IT',
+      'COMPUTER ENGG.': 'CE'
+    };
+    const resolveBranch = (raw, roll) => {
+      const clean = String(raw || '').trim().toUpperCase();
+      if (clean && BRANCH_CODE_MAP[clean]) return BRANCH_CODE_MAP[clean];
+      const m = String(roll || '').trim().toUpperCase().match(/^[A-Z](\d)\d{5}$/);
+      return m ? (BRANCH_CODE_MAP[m[1]] || '') : '';
+    };
 
     const cleanEmail = String(email || '').trim().toLowerCase();
     const cleanName = String(displayName || '').trim();
@@ -104,6 +129,11 @@ export default class LoginView {
         inputStudentId.disabled = false;
         if (studentIdHint) studentIdHint.textContent = 'Enter your Student ID (e.g. B126116)';
       }
+    }
+
+    if (inputBranch) {
+      const autoBranch = resolveBranch(backendUser?.branch, derivedRoll);
+      if (autoBranch) inputBranch.value = autoBranch;
     }
 
     let matched = backendUser;
@@ -532,6 +562,7 @@ export default class LoginView {
         name,
         student_id: studentId,
         email,
+        branch: String(this.$('#inputBranch')?.value || '').trim(),
         verticals: verticals.length ? verticals : ['HER Club Member'],
         tags,
         desc,
@@ -545,6 +576,7 @@ export default class LoginView {
         try {
           const updated = await window.HERApi.updateMe({
             name,
+            branch: String(this.$('#inputBranch')?.value || '').trim() || null,
             desc: desc || null,
             verticals: verticals.length ? verticals : null,
             tags: tags.length ? tags : null,

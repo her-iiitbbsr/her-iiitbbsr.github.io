@@ -601,6 +601,7 @@
 }
 
 .field-group input,
+.field-group select,
 .field-group textarea {
   width: 100%;
   border: 1.5px solid var(--line);
